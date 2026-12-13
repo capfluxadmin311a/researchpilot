@@ -3,1484 +3,1293 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ResearchPilot — Check Citations, Fix Hidden Errors & Publish Faster</title>
-  <meta name="description" content="ResearchPilot checks every reference online, catches hidden mistakes that cause journal rejection, and prepares your paper for submission. Try 1 day for ₹99." />
+  <title>ResearchPilot &amp; LatexPilot — Complete Academic Publishing, Reference Verification &amp; Offline LaTeX Suite</title>
+  <meta name="description" content="ResearchPilot is an all-in-one desktop suite for researchers &amp; PhD scholars: 6 integrated workspaces, 50+ tools, LatexPilot Offline LaTeX IDE, Plagiarism &amp; Forensics Studio, and 12+ live citation APIs. Plans start at ₹2,999/month." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Exact Warm Heritage-Orange & Ivory Paper Palette */
-      --bg-page: #FFFFFF;
-      --paper-soft: #FAF6EF;
-      --paper: #F5EFE6;
-      --paper-hover: #EDE5D8;
-      --orange: #C85527;          /* Rich warm burnt-orange / sandstone */
-      --orange-bright: #DF642E;   /* Lively warm orange accent */
-      --orange-hover: #A8431B;
-      --orange-soft: rgba(200, 85, 39, 0.09);
-      --gold: #BF8A2E;
-      --gold-soft: #E7C979;
-      --ink: #241A12;
-      --ink-soft: #5B4E40;
-      --ink-faint: #8C7D6B;
-      --night: #161F27;
-      --night-card: #1F2B36;
-      --patina: #2F6F5E;
-      --patina-soft: #EAF4F0;
-      --wa: #1E7E46;
-      --line: rgba(36, 26, 18, 0.11);
-      --line-night: rgba(250, 246, 239, 0.14);
-      --radius: 22px;
-      --maxw: 1160px;
+      --bg: #fffbf5;
+      --bg-soft: #fff4e6;
+      --card: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e8dfd3;
+      --orange: #ea580c;
+      --orange-bright: #f97316;
+      --orange-soft: #ffedd5;
+      --amber: #d97706;
+      --green: #059669;
+      --green-soft: #dcfce7;
+      --red: #dc2626;
+      --red-soft: #fee2e2;
+      --indigo: #4f46e5;
+      --indigo-soft: #eef2ff;
+      --teal: #0d9488;
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(234, 88, 12, 0.09);
+      --shadow-lg: 0 22px 50px rgba(15, 23, 42, 0.11);
+      --radius: 16px;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      background: var(--bg-page);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      line-height: 1.65;
-      -webkit-font-smoothing: antialiased;
+      line-height: 1.6;
+      overflow-x: hidden;
     }
-    h1, h2, h3, .serif {
-      font-family: 'Fraunces', Georgia, serif;
-      font-weight: 600;
-      letter-spacing: -0.02em;
-    }
-    .mono { font-family: 'IBM Plex Mono', Consolas, monospace; }
+    .mono { font-family: 'JetBrains Mono', monospace; }
     a { color: inherit; text-decoration: none; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 22px; }
 
-    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
-
-    /* Clean Minimal Navbar */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 60;
-      background: rgba(255, 255, 255, 0.92);
+    /* Top Sticky Nav */
+    header {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 251, 245, 0.92);
       backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid var(--border);
     }
-    .nav-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 74px;
-      gap: 16px;
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 70px; gap: 16px;
     }
     .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
+      display: flex; align-items: center; gap: 10px;
+      font-weight: 800; font-size: 20px; letter-spacing: -0.4px;
     }
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, var(--orange), var(--gold));
-      color: var(--paper-soft);
-      display: grid;
-      place-items: center;
-      font-family: 'Fraunces', serif;
-      font-weight: 700;
-      font-size: 19px;
-      box-shadow: 0 6px 16px rgba(200, 85, 39, 0.25);
+      width: 38px; height: 38px; border-radius: 11px;
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #fff; display: grid; place-items: center; font-size: 18px;
+      box-shadow: 0 6px 16px rgba(234, 88, 12, 0.28);
     }
-    .brand-name {
-      font-family: 'Fraunces', serif;
-      font-size: 20px;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.1;
+    .brand span.sub {
+      font-size: 11px; font-weight: 700; color: var(--orange);
+      background: var(--orange-soft); padding: 2px 8px; border-radius: 99px;
+      margin-left: 4px;
     }
-    .brand-sub {
-      display: block;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--orange);
-      letter-spacing: 0.4px;
-    }
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      font-size: 14.5px;
-      font-weight: 500;
-      color: var(--ink-soft);
-    }
+    .nav-links { display: flex; gap: 22px; font-size: 14px; font-weight: 600; color: var(--muted); }
     .nav-links a:hover { color: var(--orange); }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-cta { display: flex; gap: 10px; align-items: center; }
 
-    /* Editorial Buttons */
+    /* Buttons */
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-weight: 600;
-      font-size: 14.5px;
-      padding: 12px 22px;
-      border-radius: 999px;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 11px; font-weight: 700; font-size: 14px;
+      cursor: pointer; border: 1.5px solid transparent; transition: all 0.2s ease;
       white-space: nowrap;
     }
-    .btn:hover { transform: translateY(-1.5px); }
-    .btn-sm { padding: 9px 16px; font-size: 13.5px; }
-    .btn-lg { padding: 15px 28px; font-size: 15.5px; }
     .btn-primary {
-      background: var(--orange);
-      color: var(--paper-soft);
-      box-shadow: 0 8px 22px rgba(200, 85, 39, 0.28);
+      background: linear-gradient(135deg, #ea580c, #f97316);
+      color: #fff; box-shadow: 0 8px 22px rgba(234, 88, 12, 0.28);
     }
-    .btn-primary:hover {
-      background: var(--orange-hover);
-      box-shadow: 0 12px 28px rgba(200, 85, 39, 0.36);
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px rgba(234, 88, 12, 0.36); }
+    .btn-whatsapp {
+      background: #16a34a; color: #fff;
+      box-shadow: 0 8px 20px rgba(22, 163, 74, 0.24);
     }
-    .btn-ghost {
-      background: var(--paper);
-      color: var(--ink);
-      border-color: var(--line);
-    }
-    .btn-ghost:hover { background: var(--paper-hover); border-color: rgba(200, 85, 39, 0.35); }
+    .btn-whatsapp:hover { background: #15803d; transform: translateY(-2px); }
     .btn-outline {
-      background: transparent;
-      color: var(--ink);
-      border-color: var(--line);
+      background: #fff; color: var(--ink); border-color: var(--border);
     }
     .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
-    .btn-wa {
-      background: var(--wa);
-      color: #ffffff;
-      box-shadow: 0 8px 20px rgba(30, 126, 70, 0.25);
-    }
-    .btn-wa:hover { background: #166534; }
+    .btn-sm { padding: 8px 14px; font-size: 13px; border-radius: 9px; }
 
-    /* Hero — Serene, Spacious, Editorial */
+    /* Hero */
     .hero {
-      padding: 76px 0 68px;
+      padding: 68px 0 54px;
       background:
-        radial-gradient(ellipse 880px 460px at 84% -6%, rgba(191, 138, 46, 0.12), transparent 62%),
-        radial-gradient(ellipse 680px 420px at 10% 10%, rgba(200, 85, 39, 0.07), transparent 65%),
-        var(--bg-page);
+        radial-gradient(circle at 12% 15%, rgba(251, 146, 60, 0.16), transparent 42%),
+        radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.12), transparent 45%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
     }
     .hero-grid {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 48px;
-      align-items: center;
+      display: grid; grid-template-columns: 1.12fr 0.88fr; gap: 40px; align-items: center;
     }
-    .kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--orange);
-      background: var(--paper);
-      border: 1px solid rgba(200, 85, 39, 0.22);
-      padding: 6px 14px;
-      border-radius: 999px;
-      margin-bottom: 20px;
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; border: 1px solid #fed7aa; color: var(--orange);
+      font-weight: 700; font-size: 12.5px; padding: 6px 14px; border-radius: 99px;
+      box-shadow: var(--shadow-sm); margin-bottom: 18px;
     }
     .hero h1 {
-      font-size: clamp(34px, 4.4vw, 52px);
-      line-height: 1.12;
-      color: var(--ink);
+      font-size: clamp(32px, 4.2vw, 52px); line-height: 1.12;
+      font-weight: 800; letter-spacing: -1.1px; margin-bottom: 18px;
+    }
+    .hero h1 .hl {
+      background: linear-gradient(120deg, #ea580c, #d97706);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p.lead {
+      font-size: 17px; color: var(--muted); max-width: 600px; margin-bottom: 26px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .hero-stats {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    }
+    .hstat {
+      background: #fff; border: 1px solid var(--border); border-radius: 13px;
+      padding: 13px 12px; text-align: center; box-shadow: var(--shadow-sm);
+    }
+    .hstat b { display: block; font-size: 20px; color: var(--orange); font-weight: 800; }
+    .hstat span { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+
+    /* Live Preview Mock Window */
+    .hero-window {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+      box-shadow: var(--shadow-lg); overflow: hidden;
+    }
+    .win-bar {
+      background: #0f172a; color: #fff; padding: 11px 16px;
+      display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+    }
+    .win-dots { display: flex; gap: 6px; }
+    .win-dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .win-tabs {
+      display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px;
+      background: #f8fafc; border-bottom: 1px solid var(--border);
+    }
+    .win-tab {
+      font-size: 11.5px; font-weight: 700; padding: 5px 10px; border-radius: 8px;
+      background: #fff; border: 1px solid var(--border); color: var(--muted);
+      cursor: pointer; transition: all 0.18s;
+    }
+    .win-tab.active, .win-tab:hover {
+      background: var(--orange); color: #fff; border-color: var(--orange);
+    }
+    .win-body { padding: 18px; }
+    .win-kpi-row {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    .wkpi {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 11px; padding: 10px;
+    }
+    .wkpi small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 700; }
+    .wkpi strong { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .win-list { list-style: none; display: grid; gap: 8px; }
+    .win-list li {
+      font-size: 12.5px; background: #f8fafc; border: 1px solid #e2e8f0;
+      padding: 8px 11px; border-radius: 9px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .badge-ok { background: var(--green-soft); color: var(--green); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+    .badge-warn { background: var(--orange-soft); color: var(--orange); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+
+    /* Section Commons */
+    section { padding: 76px 0; }
+    section.alt { background: #fff; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .sec-head { text-align: center; max-width: 780px; margin: 0 auto 44px; }
+    .sec-kicker {
+      display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 1px;
+      text-transform: uppercase; color: var(--orange); background: var(--orange-soft);
+      padding: 5px 13px; border-radius: 99px; margin-bottom: 12px;
+    }
+    .sec-head h2 {
+      font-size: clamp(26px, 3.2vw, 40px); font-weight: 800; letter-spacing: -0.7px;
+      line-height: 1.18; margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--muted); font-size: 16px; }
+
+    /* HUGE INTERACTIVE ARROW WORKFLOW GRAPH */
+    .graph-shell {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 22px;
+      padding: 28px 24px; box-shadow: var(--shadow-md);
+    }
+    .graph-hint {
+      text-align: center; font-size: 13px; font-weight: 700; color: var(--orange);
       margin-bottom: 18px;
     }
-    .hero h1 em {
-      font-style: italic;
-      color: var(--orange);
+    .flow-diagram {
+      position: relative; width: 100%; overflow-x: auto; padding-bottom: 10px;
     }
-    .hero-lead {
-      font-size: 17px;
-      color: var(--ink-soft);
-      max-width: 530px;
-      margin-bottom: 28px;
+    .flow-svg-wrap {
+      min-width: 1020px; position: relative;
     }
-    .hero-ctas {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 22px;
-    }
-    .hero-meta {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-size: 13.5px;
-      color: var(--ink-soft);
-    }
-    .hero-meta a { color: var(--orange); font-weight: 600; border-bottom: 1px solid rgba(200, 85, 39, 0.35); }
-
-    /* Clean Live Interactive Preview Window (Right side of Hero) */
-    .preview-shell {
-      background: var(--paper-soft);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(36, 26, 18, 0.09);
-    }
-    .preview-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding-bottom: 12px;
-      margin-bottom: 12px;
-      border-bottom: 1px solid var(--line);
-      font-size: 12px;
-      color: var(--ink-soft);
-    }
-    .dots { display: flex; gap: 6px; }
-    .dots i { width: 9px; height: 9px; border-radius: 50%; display: block; }
-    .live-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--patina);
-      background: var(--patina-soft);
-      padding: 3px 10px;
-      border-radius: 999px;
-    }
-    .live-dot {
-      width: 7px; height: 7px; border-radius: 50%; background: var(--patina);
-      animation: blinkDot 1.8s infinite;
-    }
-    @keyframes blinkDot { 0%,100%{opacity:1} 50%{opacity:.3} }
-
-    .sim-tabs {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-    }
-    .sim-tab {
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 6px 12px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: #ffffff;
-      color: var(--ink-soft);
-      cursor: pointer;
-      transition: all 0.16s ease;
-    }
-    .sim-tab.active {
-      background: var(--orange);
-      color: var(--paper-soft);
-      border-color: var(--orange);
-    }
-    .sim-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 16px;
-      min-height: 230px;
-    }
-    .sim-kpis {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 12px;
-    }
-    .sim-kpi {
-      background: var(--paper-soft);
-      border-radius: 11px;
-      padding: 9px;
-      text-align: center;
-    }
-    .sim-kpi strong { display: block; font-size: 17px; color: var(--orange); font-family: 'Fraunces', serif; }
-    .sim-kpi span { font-size: 11px; color: var(--ink-soft); }
-    .sim-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 8px 10px;
-      border-radius: 10px;
-      background: var(--paper-soft);
-      margin-bottom: 7px;
-      font-size: 12.5px;
-      animation: slideIn 0.35s ease;
-    }
-    @keyframes slideIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-    .tag-ok { font-size: 11px; font-weight: 600; color: var(--patina); background: var(--patina-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .tag-orange { font-size: 11px; font-weight: 600; color: var(--orange); background: var(--orange-soft); padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
-    .sim-note {
-      margin-top: 10px;
-      font-size: 12.5px;
-      color: var(--ink-soft);
-      padding-left: 10px;
-      border-left: 3px solid var(--gold);
-    }
-
-    /* Section Rhythm */
-    section { padding: 84px 0; }
-    .sec-paper { background: var(--paper-soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
-    .sec-night {
-      background: var(--night);
-      color: var(--paper-soft);
-    }
-    .sec-head {
-      max-width: 680px;
-      margin: 0 auto 50px;
-      text-align: center;
-    }
-    .sec-label {
-      display: inline-block;
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 1.2px;
-      color: var(--orange);
-      margin-bottom: 10px;
-    }
-    .sec-night .sec-label { color: var(--gold-soft); }
-    .sec-head h2 {
-      font-size: clamp(28px, 3.6vw, 40px);
-      line-height: 1.18;
-      margin-bottom: 12px;
-    }
-    .sec-head p { font-size: 16px; color: var(--ink-soft); }
-    .sec-night .sec-head p { color: rgba(250, 246, 239, 0.72); }
-
-    /* =======================================================================
-       ARROW-CONNECTED FEATURE FLOW (Signature Dharohar-Setu Style Arrows!)
-    ======================================================================= */
     .flow-row {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr auto 1fr auto 1fr;
-      gap: 12px;
-      align-items: center;
+      display: grid; grid-template-columns: 150px 56px 1fr 56px 1fr 56px 1fr;
+      align-items: center; gap: 0;
     }
-    .flow-card {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px 20px;
-      height: 100%;
-      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    .flow-row-2 {
+      display: grid; grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 150px;
+      align-items: center; gap: 0; margin-top: 14px;
     }
-    .flow-card:hover {
-      transform: translateY(-4px);
-      border-color: rgba(200, 85, 39, 0.4);
-      box-shadow: 0 14px 34px rgba(36, 26, 18, 0.07);
+    .arrow-h {
+      display: flex; align-items: center; justify-content: center;
     }
-    .flow-step-num {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      font-weight: 600;
-      color: var(--orange);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .arrow-turn {
+      display: flex; justify-content: flex-end; padding-right: 110px; height: 46px;
     }
-    .flow-card h3 { font-size: 18px; margin-bottom: 8px; color: var(--ink); line-height: 1.25; }
-    .flow-card p { font-size: 14px; color: var(--ink-soft); }
-
-    /* Signature Circular Arrow Connector (matching Dharohar Setu) */
-    .flow-arrow {
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1.5px solid rgba(200, 85, 39, 0.35);
-      background: var(--paper);
-      color: var(--orange);
-      display: grid;
-      place-items: center;
-      font-size: 18px;
-      font-weight: 700;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(200, 85, 39, 0.08);
+    .node-end {
+      background: linear-gradient(135deg, #0f172a, #1e293b); color: #fff;
+      border-radius: 14px; padding: 14px 12px; text-align: center;
+      font-size: 12.5px; font-weight: 700; box-shadow: var(--shadow-sm);
     }
-    /* Curved Connector Arrow between Row 1 and Row 2 */
-    .row-turn {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 0;
-      gap: 12px;
-      color: var(--orange);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 12px;
-      font-weight: 600;
+    .node-end.goal {
+      background: linear-gradient(135deg, #059669, #10b981);
     }
-    .row-turn-line {
-      height: 1px;
-      flex: 1;
-      max-width: 240px;
-      background: linear-gradient(90deg, transparent, rgba(200, 85, 39, 0.35), transparent);
+    .node-end span { display: block; font-size: 22px; margin-bottom: 4px; }
+    .tab-node {
+      background: var(--bg); border: 2px solid var(--border); border-radius: 16px;
+      padding: 15px 16px; cursor: pointer; transition: all 0.22s ease;
+      text-align: left; position: relative;
+    }
+    .tab-node:hover {
+      border-color: var(--orange-bright); transform: translateY(-3px);
+      box-shadow: 0 10px 24px rgba(234, 88, 12, 0.14);
+    }
+    .tab-node.active {
+      background: linear-gradient(180deg, #fff7ed, #ffffff);
+      border-color: var(--orange); box-shadow: 0 12px 28px rgba(234, 88, 12, 0.2);
+    }
+    .tab-node .tnum {
+      display: inline-block; font-size: 10.5px; font-weight: 800; color: #fff;
+      background: var(--orange); padding: 2px 8px; border-radius: 99px; margin-bottom: 6px;
+    }
+    .tab-node h4 { font-size: 15px; font-weight: 800; margin-bottom: 4px; color: var(--ink); }
+    .tab-node p { font-size: 12px; color: var(--muted); line-height: 1.4; }
+    .tab-node .fcount {
+      margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--green);
     }
 
-    /* =======================================================================
-       REAL CASE STUDIES SECTION (Dark Heritage Slate Band + Gold Circular Arrows)
-    ======================================================================= */
-    .case-tabs {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 34px;
+    /* Interactive Selected Tab Detail Inspector */
+    .graph-inspector {
+      margin-top: 26px; border-top: 2px dashed var(--border); padding-top: 26px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px;
     }
-    .ctab {
-      font-family: 'IBM Plex Sans', sans-serif;
-      font-size: 14px;
-      font-weight: 600;
-      padding: 10px 20px;
-      border-radius: 999px;
-      background: var(--night-card);
-      color: rgba(250, 246, 239, 0.78);
-      border: 1px solid var(--line-night);
-      cursor: pointer;
-      transition: all 0.18s ease;
+    .insp-left {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
     }
-    .ctab.active, .ctab:hover {
-      background: var(--orange);
-      color: #ffffff;
-      border-color: var(--orange);
+    .insp-left h3 { font-size: 21px; font-weight: 800; margin-bottom: 6px; }
+    .insp-left .tagline { color: var(--muted); font-size: 14px; margin-bottom: 16px; }
+    .insp-feats {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
     }
-    .case-stage {
-      display: grid;
-      grid-template-columns: 1fr auto 1.2fr auto 0.95fr;
-      gap: 16px;
-      align-items: stretch;
+    .insp-feat {
+      background: #fff; border: 1px solid var(--border); border-radius: 11px;
+      padding: 11px 12px; font-size: 13px;
     }
-    .case-box {
-      background: var(--night-card);
-      border: 1px solid var(--line-night);
-      border-radius: var(--radius);
-      padding: 26px 22px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .case-box.highlight {
-      border-color: rgba(231, 201, 121, 0.45);
-      background: linear-gradient(180deg, rgba(200, 85, 39, 0.16), var(--night-card) 48%);
-    }
-    .case-box.result {
-      border-color: rgba(79, 122, 107, 0.55);
-      background: linear-gradient(180deg, rgba(47, 111, 94, 0.2), var(--night-card) 55%);
-    }
-    .case-kicker {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 10px;
-    }
-    .case-box h3 { font-size: 20px; color: #ffffff; margin-bottom: 12px; line-height: 1.25; }
-    .case-box p { font-size: 14.5px; color: rgba(250, 246, 239, 0.8); margin-bottom: 14px; }
-    .case-list { list-style: none; display: grid; gap: 10px; font-size: 14px; color: rgba(250, 246, 239, 0.88); }
-    .case-list li { display: flex; gap: 9px; align-items: flex-start; }
-    .case-metric {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid var(--line-night);
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-    }
-    .case-metric strong { font-family: 'Fraunces', serif; font-size: 28px; color: var(--gold-soft); }
-    .case-metric span { font-size: 12.5px; color: rgba(250, 246, 239, 0.7); }
+    .insp-feat b { display: block; color: var(--ink); margin-bottom: 2px; font-size: 13px; }
+    .insp-feat span { color: var(--muted); font-size: 12px; }
 
-    /* Signature Gold Circular Arrow (exact Dharohar-Setu .why-arrow style!) */
-    .why-arrow {
-      align-self: center;
-      display: grid;
-      place-items: center;
-      width: 46px;
-      height: 46px;
-      border: 1px solid rgba(231, 201, 121, 0.5);
-      border-radius: 50%;
-      color: var(--gold-soft);
-      font-size: 21px;
-      background: rgba(255, 255, 255, 0.04);
-      flex-shrink: 0;
+    .insp-right { display: flex; flex-direction: column; gap: 14px; }
+    .outcome-card {
+      border-radius: 15px; padding: 18px; border: 1.5px solid;
     }
+    .outcome-card.with { background: #f0fdf4; border-color: #86efac; }
+    .outcome-card.without { background: #fef2f2; border-color: #fca5a5; }
+    .outcome-card h4 { font-size: 14.5px; font-weight: 800; margin-bottom: 10px; }
+    .outcome-card.with h4 { color: #166534; }
+    .outcome-card.without h4 { color: #991b1b; }
+    .outcome-card ul { list-style: none; display: grid; gap: 7px; font-size: 13px; }
+    .outcome-card li { display: flex; gap: 8px; align-items: flex-start; }
 
-    /* =======================================================================
-       SIMPLE-ENGLISH FEATURE COMPARISON TABLE (With vs What If You Don't Have It)
-    ======================================================================= */
-    .cmp-wrap {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 18px 46px rgba(36, 26, 18, 0.06);
+    /* Complete 6-Tab Deep-Dive Directory */
+    .tabs-directory {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px;
     }
-    table.cmp { width: 100%; border-collapse: collapse; }
+    .dir-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+    .dir-card:hover { transform: translateY(-3px); border-color: var(--orange-bright); }
+    .dir-top {
+      display: flex; align-items: center; justify-content: space-between;
+      margin-bottom: 12px; gap: 12px;
+    }
+    .dir-title { display: flex; align-items: center; gap: 10px; }
+    .dir-icon {
+      width: 44px; height: 44px; border-radius: 12px; background: var(--orange-soft);
+      display: grid; place-items: center; font-size: 21px; flex-shrink: 0;
+    }
+    .dir-title h3 { font-size: 18px; font-weight: 800; }
+    .dir-title small { font-size: 12px; color: var(--orange); font-weight: 700; }
+    .dir-list {
+      list-style: none; display: grid; gap: 8px; margin: 12px 0 18px; flex: 1;
+    }
+    .dir-list li {
+      font-size: 13.5px; color: #1e293b; display: flex; gap: 8px; align-items: flex-start;
+    }
+    .dir-list li::before { content: "✔"; color: var(--green); font-weight: 800; flex-shrink: 0; }
+    .dir-compare {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px;
+      padding-top: 14px; border-top: 1px solid var(--border); font-size: 12px;
+    }
+    .dc-box { padding: 10px; border-radius: 10px; }
+    .dc-box.g { background: #f0fdf4; color: #166534; }
+    .dc-box.r { background: #fef2f2; color: #991b1b; }
+    .dc-box b { display: block; margin-bottom: 3px; font-size: 11.5px; }
+
+    /* Master Comparison Table */
+    .table-wrap {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+      overflow-x: auto; box-shadow: var(--shadow-sm);
+    }
+    table.cmp { width: 100%; border-collapse: collapse; min-width: 760px; }
     table.cmp th {
-      text-align: left;
-      padding: 16px 20px;
-      font-size: 13px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      background: var(--paper);
-      border-bottom: 1px solid var(--line);
+      background: #0f172a; color: #fff; padding: 15px 16px; text-align: left;
+      font-size: 13.5px; font-weight: 700;
     }
-    table.cmp th.col-yes { color: var(--patina); }
-    table.cmp th.col-no { color: var(--orange); }
+    table.cmp th.hi { background: var(--orange); }
     table.cmp td {
-      padding: 16px 20px;
-      font-size: 14.5px;
-      border-bottom: 1px solid var(--line);
+      padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px;
       vertical-align: top;
     }
-    table.cmp tr:last-child td { border-bottom: none; }
-    table.cmp tr:hover td { background: #fdfbf7; }
-    .feat-name { font-weight: 700; color: var(--ink); display: block; margin-bottom: 2px; }
-    .feat-sub { font-size: 12px; color: var(--ink-faint); font-family: 'IBM Plex Mono', monospace; }
-    .yes-txt { color: #204E41; }
-    .no-txt { color: #8A381A; }
-    .extra-row { display: none; }
-    .extra-row.show { display: table-row; }
+    table.cmp tr:nth-child(even) td { background: #fffdf9; }
+    .yes { color: var(--green); font-weight: 700; }
+    .no { color: var(--red); font-weight: 600; }
 
-    /* Pricing — Clean 4 Cards on Warm Paper */
+    /* Case Studies */
+    .cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .case-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .case-tag {
+      display: inline-block; font-size: 11px; font-weight: 800; color: var(--orange);
+      background: var(--orange-soft); padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
+      align-self: flex-start;
+    }
+    .case-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 10px; line-height: 1.3; }
+    .case-step {
+      padding: 11px 13px; border-radius: 11px; font-size: 13px; margin-bottom: 8px;
+    }
+    .case-step.prob { background: #fef2f2; border: 1px solid #fecaca; color: #7f1d1d; }
+    .case-step.sol { background: #fff7ed; border: 1px solid #fed7aa; color: #7c2d12; }
+    .case-step.res { background: #f0fdf4; border: 1px solid #bbf7d0; color: #14532d; font-weight: 600; }
+    .case-arrow { text-align: center; color: var(--orange); font-weight: 800; font-size: 16px; margin: 2px 0 6px; }
+
+    /* Pricing */
     .pricing-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      align-items: stretch;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch;
     }
-    .pcard {
-      background: var(--paper);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 28px 22px;
-      display: flex;
-      flex-direction: column;
-      position: relative;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    .price-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 20px;
+      padding: 26px 22px; display: flex; flex-direction: column;
+      box-shadow: var(--shadow-sm); position: relative;
     }
-    .pcard:hover { transform: translateY(-4px); box-shadow: 0 16px 38px rgba(36, 26, 18, 0.08); }
-    .pcard.popular {
-      background: #ffffff;
-      border: 2px solid var(--orange);
-      box-shadow: 0 22px 52px rgba(200, 85, 39, 0.14);
+    .price-card.featured {
+      border: 2.5px solid var(--orange);
+      background: linear-gradient(180deg, #fff7ed 0%, #ffffff 35%);
+      box-shadow: var(--shadow-lg); transform: translateY(-6px);
     }
-    .pop-tag {
-      position: absolute;
-      top: -13px;
-      left: 22px;
-      background: var(--orange);
-      color: var(--paper-soft);
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
+    .pop-ribbon {
+      position: absolute; top: -13px; left: 50%; transform: translateX(-50%);
+      background: linear-gradient(135deg, #ea580c, #f59e0b); color: #fff;
+      font-size: 11px; font-weight: 800; padding: 4px 14px; border-radius: 99px;
+      white-space: nowrap; letter-spacing: 0.5px;
     }
-    .pcard h3 { font-size: 21px; margin-bottom: 4px; }
-    .pcard .pdesc { font-size: 13.5px; color: var(--ink-soft); min-height: 44px; }
-    .pprice { margin: 18px 0 16px; display: flex; align-items: baseline; gap: 6px; }
-    .pprice strong { font-family: 'Fraunces', serif; font-size: 38px; color: var(--ink); line-height: 1; }
-    .pcard.popular .pprice strong { color: var(--orange); }
-    .pprice span { font-size: 13px; color: var(--ink-soft); }
-    .save-note {
-      font-family: 'IBM Plex Mono', monospace;
-      font-size: 11.5px;
-      color: var(--patina);
-      font-weight: 600;
-      margin-bottom: 12px;
+    .price-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 4px; }
+    .price-card .p-sub { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+    .price-amt {
+      font-size: 36px; font-weight: 800; letter-spacing: -1px; color: var(--ink);
+      margin-bottom: 4px;
     }
-    .plist { list-style: none; display: grid; gap: 9px; margin-bottom: 22px; flex: 1; font-size: 13.5px; color: var(--ink-soft); }
-    .plist li::before { content: "→ "; color: var(--orange); font-weight: 700; }
-    .p-actions { display: grid; gap: 8px; }
+    .price-amt span { font-size: 14px; font-weight: 600; color: var(--muted); }
+    .price-save {
+      font-size: 12px; font-weight: 700; color: var(--green);
+      min-height: 20px; margin-bottom: 14px;
+    }
+    .price-list {
+      list-style: none; display: grid; gap: 9px; margin-bottom: 20px; flex: 1;
+      font-size: 13px; color: #334155;
+    }
+    .price-list li::before { content: "✔ "; color: var(--orange); font-weight: 800; }
+    .price-btns { display: grid; gap: 8px; }
 
-    /* Clean Reviews Grid (6 Shown Initially, Expandable to All 20!) */
-    .rev-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
+    .custom-banner {
+      margin-top: 26px; background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #fff; border-radius: 18px; padding: 26px 28px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px;
     }
-    .rcard {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-    .rcard.hidden-rev { display: none; }
-    .rcard.hidden-rev.show { display: flex; }
-    .stars { color: var(--gold); font-size: 14px; letter-spacing: 2px; margin-bottom: 10px; }
-    .rcard p { font-size: 14.5px; color: var(--ink); margin-bottom: 16px; }
-    .rwho { font-size: 13px; font-weight: 700; color: var(--ink); }
-    .rrole { font-size: 12px; color: var(--ink-faint); }
+    .custom-banner h3 { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .custom-banner p { color: #cbd5e1; font-size: 14px; max-width: 680px; }
 
-    /* Final Warm CTA */
-    .cta-banner {
-      background: var(--paper);
-      border: 1px solid rgba(200, 85, 39, 0.22);
-      border-radius: 28px;
-      padding: 54px 32px;
-      text-align: center;
+    /* Reviews (20 Reviews) */
+    .reviews-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
     }
-    .cta-banner h2 { font-size: clamp(26px, 3.4vw, 38px); margin-bottom: 12px; }
-    .cta-banner p { font-size: 16px; color: var(--ink-soft); max-width: 580px; margin: 0 auto 26px; }
+    .rev-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 15px;
+      padding: 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column;
+    }
+    .stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 8px; }
+    .rev-card p { font-size: 13px; color: #334155; flex: 1; margin-bottom: 12px; }
+    .rev-author b { display: block; font-size: 13px; color: var(--ink); }
+    .rev-author small { font-size: 11.5px; color: var(--muted); }
+
+    /* Activation Steps & FAQ */
+    .steps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .step-card {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 16px;
+      padding: 24px; text-align: center;
+    }
+    .step-num {
+      width: 44px; height: 44px; border-radius: 50%; margin: 0 auto 12px;
+      background: var(--orange); color: #fff; font-weight: 800; font-size: 18px;
+      display: grid; place-items: center;
+    }
+    .faq-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .faq-item {
+      background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+    }
+    .faq-item h4 { font-size: 15px; font-weight: 800; margin-bottom: 6px; color: var(--ink); }
+    .faq-item p { font-size: 13.5px; color: var(--muted); }
 
     /* Footer */
     footer {
-      background: var(--night);
-      color: rgba(250, 246, 239, 0.72);
-      padding: 40px 0 88px;
-      font-size: 14px;
+      background: #0f172a; color: #cbd5e1; padding: 48px 0 32px;
     }
-    .foot-inner {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
+    .foot-grid {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px;
+      padding-bottom: 24px; border-bottom: 1px solid #1e293b; margin-bottom: 20px;
     }
-    .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
-    .foot-links a { color: var(--gold-soft); font-weight: 500; }
-    .foot-links a:hover { text-decoration: underline; }
-
-    /* Subtle Floating WhatsApp Pill */
     .float-wa {
-      position: fixed;
-      right: 20px;
-      bottom: 20px;
-      z-index: 80;
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      background: var(--orange);
-      color: var(--paper-soft);
-      font-weight: 600;
-      font-size: 14px;
-      padding: 13px 20px;
-      border-radius: 999px;
-      box-shadow: 0 12px 30px rgba(200, 85, 39, 0.36);
-      transition: transform 0.16s ease, background 0.2s ease;
+      position: fixed; right: 20px; bottom: 20px; z-index: 999;
+      background: #16a34a; color: #fff; font-weight: 800; font-size: 13.5px;
+      padding: 13px 18px; border-radius: 99px; box-shadow: 0 12px 30px rgba(22, 163, 74, 0.36);
+      display: inline-flex; align-items: center; gap: 8px;
     }
-    .float-wa:hover { transform: translateY(-2px); background: var(--orange-hover); }
+    .float-wa:hover { background: #15803d; transform: translateY(-2px); }
 
-    /* Order Modal */
-    .modal-bg {
-      position: fixed;
-      inset: 0;
-      z-index: 120;
-      background: rgba(22, 31, 39, 0.62);
-      backdrop-filter: blur(6px);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-    }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: #ffffff;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      max-width: 490px;
-      width: 100%;
-      padding: 28px;
-      position: relative;
-      box-shadow: 0 30px 70px rgba(22, 31, 39, 0.28);
-    }
-    .modal-close {
-      position: absolute;
-      top: 16px;
-      right: 16px;
-      width: 34px;
-      height: 34px;
-      border-radius: 50%;
-      border: 1px solid var(--line);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 18px;
-      cursor: pointer;
-    }
-    .modal h3 { font-size: 24px; margin-bottom: 4px; }
-    .modal .msub { font-size: 13.5px; color: var(--ink-soft); margin-bottom: 18px; }
-    .field { margin-bottom: 13px; }
-    .field label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; }
-    .field input, .field select {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 12px;
-      border: 1px solid var(--line);
-      background: var(--paper-soft);
-      color: var(--ink);
-      font-family: inherit;
-      font-size: 14px;
-      outline: none;
-    }
-    .field input:focus, .field select:focus { border-color: var(--orange); background: #ffffff; }
-    .field small { display: block; font-size: 12px; color: var(--ink-faint); margin-top: 4px; }
-    .modal-stack { display: grid; gap: 10px; margin-top: 18px; }
-
-    /* Responsive */
-    @media (max-width: 1020px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .flow-row { grid-template-columns: 1fr; }
-      .flow-arrow { justify-self: center; transform: rotate(90deg); }
-      .case-stage { grid-template-columns: 1fr; }
-      .why-arrow { justify-self: center; transform: rotate(90deg); }
+    @media (max-width: 1024px) {
+      .hero-grid, .graph-inspector, .tabs-directory, .cases-grid, .pricing-grid, .reviews-grid, .steps-grid, .faq-grid {
+        grid-template-columns: 1fr;
+      }
       .pricing-grid { grid-template-columns: repeat(2, 1fr); }
-      .rev-grid { grid-template-columns: repeat(2, 1fr); }
+      .reviews-grid { grid-template-columns: repeat(2, 1fr); }
       .nav-links { display: none; }
     }
     @media (max-width: 640px) {
-      section { padding: 58px 0; }
-      .pricing-grid, .rev-grid { grid-template-columns: 1fr; }
-      table.cmp th:first-child, table.cmp td:first-child { width: 34%; }
-      table.cmp th, table.cmp td { padding: 12px 12px; font-size: 13px; }
-      .hide-sm { display: none; }
+      .hero-stats, .insp-feats, .pricing-grid, .reviews-grid, .dir-compare { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
 
-  <!-- Clean Minimal Navigation -->
-  <nav>
-    <div class="container nav-inner">
-      <a href="#" class="brand">
-        <div class="brand-mark">R</div>
-        <div>
-          <span class="brand-name">ResearchPilot</span>
-          <span class="brand-sub">by Capflux Technologies</span>
-        </div>
-      </a>
-      <div class="nav-links">
-        <a href="#workflow">How It Works</a>
-        <a href="#cases">Case Studies</a>
-        <a href="#compare">Compare</a>
-        <a href="#pricing">Pricing</a>
-        <a href="#reviews">Reviews</a>
+<!-- ==================== NAVIGATION ==================== -->
+<header>
+  <div class="container nav">
+    <a href="#" class="brand">
+      <div class="brand-mark">🚀</div>
+      ResearchPilot <span class="sub">+ LatexPilot</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#workflow-graph">Interactive Graph</a>
+      <a href="#all-tabs">All 6 Tabs</a>
+      <a href="#comparison">With vs Without</a>
+      <a href="#case-studies">Case Studies</a>
+      <a href="#pricing">Plans (₹2,999+)</a>
+      <a href="#reviews">20+ Reviews</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-outline btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%20License%20Inquiry&body=Hi%20Capflux%20Admin%2C%0A%0AI%20would%20like%20to%20activate%20ResearchPilot.%20Please%20share%20details." target="_blank">✉ Gmail</a>
+      <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20activate%20ResearchPilot%20(%E2%82%B92%2C999%2Fmonth%20plan%20or%201-Day%20Trial)." target="_blank">💬 WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<!-- ==================== HERO ==================== -->
+<section class="hero">
+  <div class="container hero-grid">
+    <div>
+      <div class="pill">⚡ v18.0 Release • Now Includes Offline LatexPilot IDE &amp; Similarity Studio</div>
+      <h1>From Raw Draft to <span class="hl">Zero-Rejection Publication</span> — In One Desktop Suite.</h1>
+      <p class="lead">
+        <strong>ResearchPilot</strong> brings together <strong>6 complete academic workspaces</strong> and <strong>50+ research tools</strong>: verify every reference online, audit your manuscript for desk-rejection traps, check similarity &amp; document forensics, and compile complex LaTeX papers offline inside <strong>LatexPilot</strong> with zero cloud timeouts.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#pricing">View Plans (Starts at ₹2,999/mo) →</a>
+        <a class="btn btn-whatsapp" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20activate%20ResearchPilot%201-Day%20Trial%20(%E2%82%B999)%20or%20Monthly%20Plan%20(%E2%82%B92%2C999)." target="_blank">💬 Book on WhatsApp (+91 98684 82495)</a>
+        <a class="btn btn-outline" href="#workflow-graph">Explore Feature Arrow Graph ↓</a>
       </div>
-      <div class="nav-actions">
-        <button onclick="openOrderModal('1-Day Trial Pass', 99)" class="btn btn-ghost btn-sm hide-sm">Try ₹99</button>
-        <button onclick="openOrderModal('1-Month Pro Plan', 999)" class="btn btn-primary btn-sm">Buy Now →</button>
+      <div class="hero-stats">
+        <div class="hstat"><b>6 Tabs</b><span>Unified Workspace</span></div>
+        <div class="hstat"><b>50+</b><span>Research Tools</span></div>
+        <div class="hstat"><b>12+ APIs</b><span>Live Verification</span></div>
+        <div class="hstat"><b>100%</b><span>Offline LatexPilot</span></div>
       </div>
     </div>
-  </nav>
 
-  <!-- Hero Section (Simple English, Warm Editorial Style, Clean Live Preview) -->
-  <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="kicker">WINDOWS DESKTOP APP • 100% PRIVATE ON YOUR PC</div>
-        <h1>Check every reference, fix hidden mistakes, and submit your paper <em>without stress.</em></h1>
-        <p class="hero-lead">
-          ResearchPilot checks all your citations online across 10 academic databases, catches fake or broken DOIs, cleans hidden identity leaks, checks 300 DPI figures, and prepares your paper for IEEE, Elsevier, or Springer — in minutes.
-        </p>
-        <div class="hero-ctas">
-          <button onclick="openOrderModal('1-Day Trial Pass', 99)" class="btn btn-primary btn-lg">
-            Start 1-Day Trial (₹99) →
-          </button>
-          <button onclick="openOrderModal('1-Month Pro Plan', 999)" class="btn btn-ghost btn-lg">
-            💬 Buy on WhatsApp
-          </button>
+    <!-- Live Interactive Mini Dashboard -->
+    <div class="hero-window">
+      <div class="win-bar">
+        <div class="win-dots">
+          <i style="background:#ef4444"></i><i style="background:#f59e0b"></i><i style="background:#22c55e"></i>
         </div>
-        <div class="hero-meta">
-          <span>WhatsApp: <a id="heroWa" href="#" target="_blank">+91 9868482495</a></span>
-          <span>Email: <a id="heroGmail" href="#" target="_blank">capfluxadmin@gmail.com</a></span>
-        </div>
+        <span class="mono">ResearchPilot v18.0 — Live Preview</span>
+        <span style="color:#4ade80;font-weight:700">● Hardware-Locked</span>
       </div>
+      <div class="win-tabs" id="heroTabs">
+        <button class="win-tab active" data-htab="pdf">📑 PDF/Word</button>
+        <button class="win-tab" data-htab="bibtex">📄 BibTeX</button>
+        <button class="win-tab" data-htab="batch">📂 Batch</button>
+        <button class="win-tab" data-htab="suite">🔬 Suite</button>
+        <button class="win-tab" data-htab="lab">🎓 Pro Lab</button>
+        <button class="win-tab" data-htab="latexpilot">📐 LatexPilot</button>
+      </div>
+      <div class="win-body" id="heroPreviewBody"></div>
+    </div>
+  </div>
+</section>
 
-      <!-- Clean Live Interactive ResearchPilot Dashboard Preview -->
-      <div class="preview-shell">
-        <div class="preview-top">
-          <div class="dots">
-            <i style="background:#D9622B"></i>
-            <i style="background:#BF8A2E"></i>
-            <i style="background:#4F7A6B"></i>
+<!-- ==================== HUGE INTERACTIVE ARROW WORKFLOW GRAPH ==================== -->
+<section id="workflow-graph">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Interactive System Blueprint</span>
+      <h2>How All 6 ResearchPilot Tabs Connect — Follow the Arrows</h2>
+      <p>Click any workspace node below to inspect every tool inside it, see exactly <strong>what you achieve with it</strong>, and what goes wrong <strong>without it</strong>.</p>
+    </div>
+
+    <div class="graph-shell">
+      <div class="graph-hint">👇 Click any of the 6 orange-connected workspace nodes below to explore all features &amp; outcomes</div>
+
+      <div class="flow-diagram">
+        <div class="flow-svg-wrap">
+          <!-- Row 1: Start -> Tab 1 -> Tab 2 -> Tab 3 -->
+          <div class="flow-row">
+            <div class="node-end">
+              <span>📝</span>
+              Your Draft<br><small style="opacity:.75">.pdf / .docx / .tex</small>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><defs><marker id="ah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker></defs><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node active" data-node="pdf">
+              <span class="tnum">TAB 1</span>
+              <h4>📑 PDF / Word → Refs</h4>
+              <p>Extract &amp; verify every reference across 12+ APIs + in-text Context Viewer.</p>
+              <div class="fcount">✔ 9 Core Verification Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="bibtex">
+              <span class="tnum">TAB 2</span>
+              <h4>📄 BibTeX (.bib)</h4>
+              <p>Clean .bib files, catch broken \cite{} keys &amp; export Zotero/Mendeley .ris.</p>
+              <div class="fcount">✔ 5 Citation Sync Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="batch">
+              <span class="tnum">TAB 3</span>
+              <h4>📂 Batch Audit</h4>
+              <p>Audit entire folders of papers &amp; theses in one automated run.</p>
+              <div class="fcount">✔ 4 Bulk Lab Tools →</div>
+            </div>
           </div>
-          <span class="mono">ResearchPilot Pro v14.0</span>
-          <span class="live-pill"><span class="live-dot"></span> LIVE DEMO</span>
-        </div>
 
-        <div class="sim-tabs">
-          <button class="sim-tab active" data-sim="0">1. Check Citations</button>
-          <button class="sim-tab" data-sim="1">2. Blind Check</button>
-          <button class="sim-tab" data-sim="2">3. 300 DPI &amp; Tables</button>
-          <button class="sim-tab" data-sim="3">4. Revision Diff</button>
-        </div>
-
-        <div class="sim-card" id="simCard"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Arrow-Connected Feature Workflow (Using Circular Directional Arrows!) -->
-  <section id="workflow" class="sec-paper">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-label">How ResearchPilot Works</span>
-        <h2>From rough draft to ready-to-submit — step by step</h2>
-        <p>Every tool flows cleanly into the next, so you never miss a single journal rule.</p>
-      </div>
-
-      <!-- Row 1: Submission Preparation -->
-      <div class="flow-row">
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 01</span><span>📄</span></div>
-          <h3>Drop Your Paper</h3>
-          <p>Drag and drop your PDF, Word (.docx), or BibTeX (.bib) file. Nothing is uploaded to any cloud website.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 02</span><span>✔</span></div>
-          <h3>Verify All References</h3>
-          <p>Checks every paper online across 10 databases. Catches wrong years, fake AI DOIs, retracted papers, and outdated arXiv links.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 03</span><span>🛡️</span></div>
-          <h3>Catch Hidden Mistakes</h3>
-          <p>Scans for double-blind name leaks, broken GitHub links, missing sections, wrong acronyms, and <span class="mono">p = 0.000</span> slips.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 04</span><span>🖼️</span></div>
-          <h3>Check Figures &amp; Tables</h3>
-          <p>Verifies 300 DPI figure print quality, saves all figures as crisp PNGs, and pulls PDF tables straight into Excel.</p>
-        </div>
-      </div>
-
-      <!-- Visual Turn Arrow Connector between Row 1 and Row 2 -->
-      <div class="row-turn">
-        <span class="row-turn-line"></span>
-        <span>↓ NEXT: FORMAT, SUBMIT &amp; WIN REVISIONS ↓</span>
-        <span class="row-turn-line"></span>
-      </div>
-
-      <!-- Row 2: Formatting, Submission & Peer Review Revision -->
-      <div class="flow-row">
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 05</span><span>📐</span></div>
-          <h3>Convert to LaTeX (.zip)</h3>
-          <p>Turns your paper, figures, tables, and references into an Overleaf-ready .zip for IEEE, Elsevier, or Springer.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 06</span><span>✉️</span></div>
-          <h3>Cover Letter &amp; CRediT</h3>
-          <p>Writes a clean journal Cover Letter from your abstract, checks Q1–Q4 journal quality, and builds the 14-role CRediT form.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 07</span><span>🟡</span></div>
-          <h3>Highlight Revisions</h3>
-          <p>Upload Draft v1 and Revised v2 — automatically highlights every changed sentence in yellow in both Word and PDF.</p>
-        </div>
-
-        <div class="flow-arrow" aria-hidden="true">→</div>
-
-        <div class="flow-card">
-          <div class="flow-step-num"><span>STEP 08</span><span>✍️</span></div>
-          <h3>Reply to Reviewers</h3>
-          <p>Organizes Reviewer 1, 2 &amp; 3 comments into a neat table and helps draft polite replies using free Gemini or local Ollama.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REAL CASE STUDIES (Deep Heritage Slate Band + Signature Circular Gold Arrows!) -->
-  <section id="cases" class="sec-night">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-label">Real Case Studies</span>
-        <h2>See exactly how ResearchPilot saves real papers</h2>
-        <p>Click a case study below to see the exact problem, what ResearchPilot did, and the final result.</p>
-      </div>
-
-      <div class="case-tabs">
-        <button class="ctab active" data-case="0">Case 1: Elsevier Journal Paper</button>
-        <button class="ctab" data-case="1">Case 2: 6-Chapter PhD Thesis</button>
-        <button class="ctab" data-case="2">Case 3: Major Revision Reply</button>
-      </div>
-
-      <div id="caseContainer" class="case-stage"></div>
-    </div>
-  </section>
-
-  <!-- Simple-English Comparison Table: With ResearchPilot vs What If You Don't Have It? -->
-  <section id="compare" class="sec-paper">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-label">Feature Comparison</span>
-        <h2>With ResearchPilot vs. What if you don't have it?</h2>
-        <p>Plain, honest comparison of what changes when you use ResearchPilot before submitting.</p>
-      </div>
-
-      <div class="cmp-wrap">
-        <table class="cmp">
-          <thead>
-            <tr>
-              <th style="width:28%;">Feature</th>
-              <th class="col-yes" style="width:36%;">✔ With ResearchPilot</th>
-              <th class="col-no" style="width:36%;">✖ What If You Don't Have It?</th>
-            </tr>
-          </thead>
-          <tbody id="cmpBody"></tbody>
-        </table>
-      </div>
-
-      <div style="text-align:center;margin-top:22px;">
-        <button id="toggleMoreBtn" class="btn btn-outline">Show All 36 Features ↓</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- Simple Transparent Pricing (Exact 4 Plans — NO Lifetime!) -->
-  <section id="pricing">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-label">Simple Pricing</span>
-        <h2>Start with a 1-day trial for ₹99</h2>
-        <p>No hidden charges. Pay once for the plan you want via WhatsApp (<span class="mono">+91 9868482495</span>) or Gmail.</p>
-      </div>
-
-      <div class="pricing-grid">
-        <!-- 1-Day Trial ₹99 -->
-        <div class="pcard">
-          <h3>1-Day Trial</h3>
-          <div class="pdesc">Test every feature on your own paper first (expires after 24 hours).</div>
-          <div class="pprice"><strong>₹99</strong><span>/ 1 day</span></div>
-          <div class="save-note">Full access • Zero risk</div>
-          <ul class="plist">
-            <li>All 36 ResearchPilot tools</li>
-            <li>10-database citation check</li>
-            <li>Excel, Word, PDF &amp; .bib export</li>
-            <li>Fast WhatsApp activation</li>
-          </ul>
-          <div class="p-actions">
-            <button onclick="openOrderModal('1-Day Trial Pass', 99)" class="btn btn-ghost">Get 1-Day Trial →</button>
+          <!-- Curved Connector Arrow Row 1 -> Row 2 -->
+          <div class="arrow-turn">
+            <svg width="760" height="46" viewBox="0 0 760 46">
+              <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker></defs>
+              <path d="M710,2 C710,26 120,16 120,40" stroke="#ea580c" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#ah2)"/>
+            </svg>
           </div>
-        </div>
 
-        <!-- 1 Month ₹999 -->
-        <div class="pcard popular">
-          <div class="pop-tag">MOST POPULAR</div>
-          <h3>1 Month</h3>
-          <div class="pdesc">Perfect for finishing and submitting your journal or conference paper.</div>
-          <div class="pprice"><strong>₹999</strong><span>/ 1 month</span></div>
-          <div class="save-note">Unlimited papers &amp; audits</div>
-          <ul class="plist">
-            <li>All 36 ResearchPilot tools</li>
-            <li>Overleaf LaTeX .zip converter</li>
-            <li>Yellow-highlighted revision diff</li>
-            <li>AI Rebuttal &amp; Cover Letter helper</li>
-            <li>Priority WhatsApp &amp; Gmail help</li>
-          </ul>
-          <div class="p-actions">
-            <button onclick="openOrderModal('1-Month Pro Plan', 999)" class="btn btn-primary">Buy 1 Month →</button>
-          </div>
-        </div>
-
-        <!-- 2 Months ₹1,800 -->
-        <div class="pcard">
-          <h3>2 Months</h3>
-          <div class="pdesc">Covers both initial submission and your first revision round.</div>
-          <div class="pprice"><strong>₹1,800</strong><span>/ 2 months</span></div>
-          <div class="save-note">Save ₹198 (₹900 / month)</div>
-          <ul class="plist">
-            <li>All 36 ResearchPilot tools</li>
-            <li>Unlimited papers &amp; re-checks</li>
-            <li>Reviewer rebuttal table builder</li>
-            <li>300 DPI &amp; PDF table extractor</li>
-            <li>Priority WhatsApp &amp; Gmail help</li>
-          </ul>
-          <div class="p-actions">
-            <button onclick="openOrderModal('2-Month Pro Plan', 1800)" class="btn btn-ghost">Buy 2 Months →</button>
-          </div>
-        </div>
-
-        <!-- 3 Months ₹2,550 -->
-        <div class="pcard">
-          <h3>3 Months</h3>
-          <div class="pdesc">Best value for PhD thesis defense or submitting multiple papers.</div>
-          <div class="pprice"><strong>₹2,550</strong><span>/ 3 months</span></div>
-          <div class="save-note">Best Value • Save ₹447 (₹850/mo)</div>
-          <ul class="plist">
-            <li>All 36 ResearchPilot tools</li>
-            <li>PhD multi-chapter thesis master</li>
-            <li>Journal Q1–Q4 &amp; CRediT builder</li>
-            <li>Free updates for 90 days</li>
-            <li>VIP WhatsApp &amp; Gmail support</li>
-          </ul>
-          <div class="p-actions">
-            <button onclick="openOrderModal('3-Month Pro Plan', 2550)" class="btn btn-ghost">Buy 3 Months →</button>
+          <!-- Row 2: Tab 4 -> Tab 5 -> Tab 6 -> Accepted -->
+          <div class="flow-row-2">
+            <div class="tab-node" data-node="suite">
+              <span class="tnum">TAB 4</span>
+              <h4>🔬 Manuscript Suite</h4>
+              <p>9-in-1 desk-rejection audit, Cover Letters, Rebuttals &amp; Plagiarism Check.</p>
+              <div class="fcount">✔ 10 Publishing Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="lab">
+              <span class="tnum">TAB 5</span>
+              <h4>🎓 Thesis &amp; Pro Lab</h4>
+              <p>300 DPI check, Table/Figure extractor, Track-Changes Diff, Graph &amp; CRediT.</p>
+              <div class="fcount">✔ 12 Compliance &amp; AI Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="latexpilot">
+              <span class="tnum">TAB 6</span>
+              <h4>📐 LatexPilot</h4>
+              <p>3-pane Offline LaTeX IDE, AI Error Fixer, Template Switcher &amp; Similarity Studio.</p>
+              <div class="fcount">✔ 12 Offline LaTeX Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#059669" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="node-end goal">
+              <span>🏆</span>
+              Submission Ready<br><small style="opacity:.88">Zero Desk Rejects</small>
+            </div>
           </div>
         </div>
       </div>
+
+      <!-- Dynamic Inspector Panel for Selected Node -->
+      <div class="graph-inspector" id="graphInspector"></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- Clean Reviews Section (6 Shown Cleanly + Expand to All 20 Scholar Reviews!) -->
-  <section id="reviews" class="sec-paper">
-    <div class="container">
-      <div class="sec-head">
-        <span class="sec-label">Trusted By Scholars</span>
-        <h2>4.9 ★ rated across 20 researcher reviews</h2>
-        <p>Real feedback from PhD students, M.Tech scholars, and professors across India.</p>
-      </div>
-
-      <div id="revGrid" class="rev-grid"></div>
-
-      <div style="text-align:center;margin-top:26px;">
-        <button id="toggleRevsBtn" class="btn btn-outline">Read All 20 Reviews (14 More) →</button>
-      </div>
+<!-- ==================== COMPLETE ALL-6-TABS DIRECTORY ==================== -->
+<section class="alt" id="all-tabs">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Every Tab • Every Feature</span>
+      <h2>Complete Breakdown of All 6 Workspaces in ResearchPilot</h2>
+      <p>Nothing hidden. Inspect every single tool available under each tab — and remember, you can activate all 6 tabs or request custom tab-wise access.</p>
     </div>
-  </section>
+    <div class="tabs-directory" id="tabsDirectory"></div>
+  </div>
+</section>
 
-  <!-- Calm Final CTA -->
-  <section>
-    <div class="container">
-      <div class="cta-banner">
-        <h2>Ready to check your paper in 2 minutes?</h2>
-        <p>Message us on WhatsApp or Gmail to get the Windows installer and start your ₹99 1-day trial today.</p>
-        <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;">
-          <button onclick="openOrderModal('1-Month Pro Plan', 999)" class="btn btn-primary btn-lg">
-            💬 Order on WhatsApp (+91 9868482495)
-          </button>
-          <a id="ctaGmail" href="#" target="_blank" class="btn btn-ghost btn-lg">
-            ✉ Connect on Gmail (capfluxadmin@gmail.com)
-          </a>
+<!-- ==================== MASTER COMPARISON TABLE ==================== -->
+<section id="comparison">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Side-By-Side Impact</span>
+      <h2>With ResearchPilot vs Without ResearchPilot</h2>
+      <p>See exactly what changes in your research workflow the day you switch to ResearchPilot &amp; LatexPilot.</p>
+    </div>
+
+    <div class="table-wrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th style="width:24%">Research Stage</th>
+            <th class="hi" style="width:40%">✅ With ResearchPilot + LatexPilot</th>
+            <th style="width:36%">❌ Without ResearchPilot</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Reference Verification</strong></td>
+            <td class="yes">Checks every reference automatically across 12+ scholarly APIs in seconds; flags retracted &amp; hallucinated citations.</td>
+            <td class="no">Hours of manual Google searching; fake, retracted, or wrong-year references slip into submission.</td>
+          </tr>
+          <tr>
+            <td><strong>In-Text Citation Audit</strong></td>
+            <td class="yes">Counts exact citations across IEEE, Elsevier, Nature superscript &amp; APA styles; click Context to view every citing sentence.</td>
+            <td class="no">Uncited references left in bibliography or orphan citations flagged angrily by reviewers.</td>
+          </tr>
+          <tr>
+            <td><strong>LaTeX Compilation</strong></td>
+            <td class="yes">100% offline local compilation inside LatexPilot with Ctrl+S — zero cloud timeouts on huge theses &amp; TikZ figures.</td>
+            <td class="no">Free cloud LaTeX editors time out on big papers or lock compile time behind expensive USD subscriptions.</td>
+          </tr>
+          <tr>
+            <td><strong>LaTeX Error Fixing</strong></td>
+            <td class="yes">1-click AI Error Auto-Fixer diagnoses compiler logs, repairs broken commands &amp; recompiles automatically.</td>
+            <td class="no">Stuck for hours deciphering cryptic 400-line LaTeX .log files right before the deadline.</td>
+          </tr>
+          <tr>
+            <td><strong>Journal Reformatting</strong></td>
+            <td class="yes">1-Click Journal Template Switcher automatically adapts wide tables/figures to 2-column layouts + runs Layout Overlap Auditor.</td>
+            <td class="no">2–3 days manually rewriting preambles, fighting overlapping tables and overflowing margins after rejection.</td>
+          </tr>
+          <tr>
+            <td><strong>Plagiarism &amp; Forensics</strong></td>
+            <td class="yes">Full similarity index, source breakdown, hidden-text/homoglyph checks, uncited claims &amp; printable PDF/Word/HTML Certificate.</td>
+            <td class="no">No affordable pre-submission check; surprise similarity rejections or unnoticed duplicate paragraphs.</td>
+          </tr>
+          <tr>
+            <td><strong>Double-Blind Privacy</strong></td>
+            <td class="yes">Automatically catches author leaks in body text + strips hidden PDF/Word metadata in 1 click.</td>
+            <td class="no">Hidden Word Author properties or GitHub links cause instant desk rejection at double-blind venues.</td>
+          </tr>
+          <tr>
+            <td><strong>Figures &amp; Tables Extraction</strong></td>
+            <td class="yes">300 DPI print-quality checker + 1-click PDF Table-to-Excel and All-Type Vector/Raster Figure Extractor.</td>
+            <td class="no">Blurry low-DPI figures rejected at proof stage; manually retyping tables from reference papers.</td>
+          </tr>
+          <tr>
+            <td><strong>Reviewer Rebuttals &amp; Diff</strong></td>
+            <td class="yes">Auto-organizes raw Reviewer 1/2/3 queries into formatted Word + PDF response tables + yellow-highlighted Draft v1 vs v2 Diff.</td>
+            <td class="no">Messy unstructured rebuttal emails and hours highlighting revisions by hand.</td>
+          </tr>
+          <tr>
+            <td><strong>Data Privacy</strong></td>
+            <td class="yes">Runs locally on your Windows PC — your unpublished thesis, datasets, and LaTeX source stay on your machine.</td>
+            <td class="no">Uploading unpublished manuscripts to untrusted random online web tools risks leaks.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CASE STUDIES ==================== -->
+<section class="alt" id="case-studies">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Real Researcher Results</span>
+      <h2>3 Real-World Case Studies: Exact Workflows &amp; Outcomes</h2>
+      <p>How PhD scholars, faculty members, and M.Tech researchers use ResearchPilot to save weeks of work and pass editorial screening on the first try.</p>
+    </div>
+
+    <div class="cases-grid">
+      <div class="case-card">
+        <span class="case-tag">CASE STUDY 1 • JOURNAL SUBMISSION</span>
+        <h3>Auditing a 31-Page Healthcare AI Manuscript With 73 References</h3>
+        <div class="case-step prob">
+          <strong>❌ Problem Before:</strong> Manuscript had superscript citations, 3 outdated preprints, 2 year mismatches, hidden author metadata, and needed an official verification summary before submission.
+        </div>
+        <div class="case-arrow">↓ Tab 1 (PDF/Word) → Tab 4 (Suite) ↓</div>
+        <div class="case-step sol">
+          <strong>⚡ ResearchPilot Action:</strong> Extracted all 73/73 references in 18 seconds, verified every DOI/title/venue, mapped all 73 in-text citing sentences in Context Viewer, upgraded preprints to published journal versions, and generated the Visual Summary PDF.
+        </div>
+        <div class="case-arrow">↓ Result ↓</div>
+        <div class="case-step res">
+          <strong>🏆 Outcome:</strong> 100% verified bibliography, 0 uncited references, clean submission readiness score, and saved 6+ hours of manual checking.
         </div>
       </div>
-    </div>
-  </section>
 
-  <!-- Clean Dark Slate Footer -->
-  <footer>
-    <div class="container foot-inner">
-      <div>
-        <strong class="serif" style="color:#FAF6EF;font-size:17px;">ResearchPilot</strong> &nbsp;•&nbsp; © 2026 Capflux Technologies
-      </div>
-      <div class="foot-links">
-        <a id="footWa" href="#" target="_blank">WhatsApp: +91 9868482495</a>
-        <a id="footGmail" href="#" target="_blank">Gmail: capfluxadmin@gmail.com</a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- Floating WhatsApp Button -->
-  <a id="floatWa" href="#" target="_blank" class="float-wa">💬 WhatsApp • 9868482495</a>
-
-  <!-- Simple Order Modal (WhatsApp + Gmail — Exact 4 Plans!) -->
-  <div id="orderModal" class="modal-bg" role="dialog" aria-modal="true">
-    <div class="modal">
-      <button class="modal-close" onclick="closeOrderModal()" aria-label="Close">×</button>
-      <h3>Order ResearchPilot</h3>
-      <p class="msub">Choose your plan and send your message on WhatsApp or Gmail. We reply right away with the download link &amp; key.</p>
-
-      <div class="field">
-        <label for="mPlan">Select Plan</label>
-        <select id="mPlan">
-          <option value="1-Day Trial Pass|99">1-Day Trial (1-Day Expiry) — ₹99</option>
-          <option value="1-Month Pro Plan|999" selected>1-Month Pro Plan — ₹999</option>
-          <option value="2-Month Pro Plan|1800">2-Month Pro Plan — ₹1,800</option>
-          <option value="3-Month Pro Plan|2550">3-Month Pro Plan — ₹2,550</option>
-        </select>
-      </div>
-      <div class="field">
-        <label for="mName">Your Name</label>
-        <input id="mName" type="text" placeholder="e.g., Rahul Sharma" />
-      </div>
-      <div class="field">
-        <label for="mHwid">PC Machine ID (Optional)</label>
-        <input id="mHwid" type="text" maxlength="12" placeholder="Leave blank if you need the installer first" class="mono" style="text-transform:uppercase;" />
-        <small>Already installed ResearchPilot? Paste the 8-character ID shown on screen.</small>
+      <div class="case-card">
+        <span class="case-tag">CASE STUDY 2 • RESUBMISSION IN 60 SECONDS</span>
+        <h3>Converting a 30-Page Single-Column Paper to Strict 2-Column Format</h3>
+        <div class="case-step prob">
+          <strong>❌ Problem Before:</strong> After a desk transfer, a 30-page single-column LaTeX paper with 12 complex tables, 8 figures, and 65 references broke completely in 2-column mode — tables overlapped Column 2 text everywhere.
+        </div>
+        <div class="case-arrow">↓ Tab 6 (LatexPilot Switcher + Auditor) ↓</div>
+        <div class="case-step sol">
+          <strong>⚡ LatexPilot Action:</strong> 1-Click Journal Template Switcher promoted wide tables/figures automatically to full-width spans, constrained narrow floats to column width, preserved all 65 `.bib` references, compiled locally in 9.4 seconds, and ran the Layout Overlap Auditor.
+        </div>
+        <div class="case-arrow">↓ Result ↓</div>
+        <div class="case-step res">
+          <strong>🏆 Outcome:</strong> Camera-ready 30-page 2-column PDF with 0 margin overflows, 0 table/figure overlaps (92/100 Layout Score), zipped &amp; ready to submit in under 2 minutes.
+        </div>
       </div>
 
-      <div class="modal-stack">
-        <button onclick="sendWhatsApp()" class="btn btn-wa btn-lg">💬 Continue on WhatsApp (+91 9868482495)</button>
-        <button onclick="sendGmail()" class="btn btn-ghost">✉ Send via Gmail (capfluxadmin@gmail.com)</button>
+      <div class="case-card">
+        <span class="case-tag">CASE STUDY 3 • PhD THESIS &amp; REVISION</span>
+        <h3>Merging 6 Thesis Chapters + Organizing 42 Reviewer Comments</h3>
+        <div class="case-step prob">
+          <strong>❌ Problem Before:</strong> 6 separate thesis chapters had duplicate citations, inconsistent acronyms, low-DPI figures, and 42 raw reviewer comments from 3 reviewers needing a formal response table + highlighted revised manuscript.
+        </div>
+        <div class="case-arrow">↓ Tab 5 (Thesis &amp; Pro Lab) → Tab 4 (Rebuttal) ↓</div>
+        <div class="case-step sol">
+          <strong>⚡ ResearchPilot Action:</strong> PhD Master Thesis Auditor merged all 6 chapters into one deduplicated bibliography; 300 DPI Checker flagged 4 blurry plots; Reviewer Rebuttal Builder generated clean Word + PDF response tables; Track-Changes Diff produced a yellow-highlighted revision PDF.
+        </div>
+        <div class="case-arrow">↓ Result ↓</div>
+        <div class="case-step res">
+          <strong>🏆 Outcome:</strong> Thesis submitted cleanly to committee and major revision accepted without a second formatting round.
+        </div>
       </div>
     </div>
   </div>
+</section>
 
-  <script>
-    const CONFIG = {
-      waNumber: "919868482495",
-      email: "capfluxadmin@gmail.com",
-      product: "ResearchPilot Pro v14.0"
-    };
+<!-- ==================== PRICING (STARTS AT ₹2,999/MONTH) ==================== -->
+<section id="pricing">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Simple, Transparent Plans</span>
+      <h2>Choose Your ResearchPilot Subscription Plan</h2>
+      <p>Full-suite plans start at <strong>₹2,999 / Month</strong>. Need a quick test first? Try our <strong>1-Day Trial Pass at ₹99</strong>. Activate directly via WhatsApp or Gmail — zero hidden fees.</p>
+    </div>
 
-    const waUrl = msg => `https://wa.me/${CONFIG.waNumber}?text=${encodeURIComponent(msg)}`;
-    const gmailUrl = (sub, body) => `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.email)}&su=${encodeURIComponent(sub)}&body=${encodeURIComponent(body)}`;
-
-    const defWa = `Hello ResearchPilot Team! I would like to buy ${CONFIG.product} (1-Day Trial ₹99 / 1-Month ₹999 / 2-Months ₹1,800 / 3-Months ₹2,550). Please share the download link and activation details.`;
-    const defSub = `Order / Inquiry — ${CONFIG.product}`;
-    const defBody = `Hello Capflux Team,\n\nI would like to purchase ${CONFIG.product}.\n\nPlan: 1-Day Trial (₹99) / 1-Month (₹999) / 2-Months (₹1,800) / 3-Months (₹2,550)\nMy Name: \nMy PC Machine ID (if installed): \n\nPlease share the Windows installer link and key details.\n\nThank you!`;
-
-    ["heroWa", "footWa", "floatWa"].forEach(id => { document.getElementById(id).href = waUrl(defWa); });
-    ["heroGmail", "ctaGmail", "footGmail"].forEach(id => { document.getElementById(id).href = gmailUrl(defSub, defBody); });
-
-    // =========================================================================
-    // HERO LIVE INTERACTIVE PREVIEW (Auto-rotates cleanly every 5s or on click)
-    // =========================================================================
-    const SIM_DATA = [
-      {
-        kpis: [["65", "References"], ["62", "Verified Online"], ["1", "Fake DOI Caught"]],
-        rows: [
-          ["[12] Cheon et al. (2017) — CKKS Encryption", "Verified • CrossRef", "tag-ok"],
-          ["[29] Kang et al. (2020) — Long-Tailed Recog.", "Verified • OpenReview", "tag-ok"],
-          ["[41] arXiv:2305.09142 → Published in IEEE!", "Upgraded ✔", "tag-orange"],
-          ["[58] Wrong DOI points to unrelated paper", "Fixed Before Submit", "tag-orange"]
-        ],
-        note: "Exports clean Excel report, PDF audit, and ready-to-use .bib & Zotero .ris files."
-      },
-      {
-        kpis: [["2", "Name Leaks"], ["7", "Hidden Tags"], ["0", "Leaks Left"]],
-        rows: [
-          ["Hidden PDF Author tag: 'Dr. Mukesh Mann'", "Scrubbed Clean", "tag-orange"],
-          ["Line 418: 'In our previous work [14]'", "Flagged to Edit", "tag-orange"],
-          ["All 6 GitHub & dataset links tested live", "All Working (200 OK)", "tag-ok"],
-          ["Saved clean blind copy: paper_anonymous.pdf", "Ready for Review ✔", "tag-ok"]
-        ],
-        note: "Stops double-blind desk rejection caused by hidden Word/PDF file properties."
-      },
-      {
-        kpis: [["10 / 10", "300 DPI Figs"], ["11 / 11", "PDF Tables"], ["100%", "Print Ready"]],
-        rows: [
-          ["Figures 1–10 (Vector + Raster) checked", "All 300 DPI Ready ✔", "tag-ok"],
-          ["Saved all 10 charts as crisp 300 DPI PNGs", "Folder Ready", "tag-ok"],
-          ["Extracted 11 borderless tables to Excel", "11 Clean Sheets", "tag-orange"],
-          ["Converted full paper to IEEE Overleaf .zip", "main.tex + figures/", "tag-ok"]
-        ],
-        note: "Zero blurry screenshots and zero manual retyping of tables into Excel."
-      },
-      {
-        kpis: [["42", "Changes Marked"], ["24", "Queries Split"], ["1 Eve", "Done!"]],
-        rows: [
-          ["Compared Draft v1 vs Revised v2 sentences", "Yellow Diff Exported", "tag-orange"],
-          ["Exported Revised_Highlighted.docx & .pdf", "Ready to Upload ✔", "tag-ok"],
-          ["Split Reviewer 1, 2 & 3 comments into table", "24 Points Organized", "tag-ok"],
-          ["Drafted polite replies with BYOK AI Co-Pilot", "Zero Extra AI Fee", "tag-ok"]
-        ],
-        note: "Turns a stressful 4-day Major Revision into one calm, organized evening."
-      }
-    ];
-
-    let simIdx = 0;
-    const simCard = document.getElementById("simCard");
-    function renderSim(i) {
-      simIdx = i % SIM_DATA.length;
-      const d = SIM_DATA[simIdx];
-      document.querySelectorAll(".sim-tab").forEach(b => b.classList.toggle("active", Number(b.dataset.sim) === simIdx));
-      simCard.innerHTML = `
-        <div class="sim-kpis">
-          ${d.kpis.map(([v, l]) => `<div class="sim-kpi"><strong>${v}</strong><span>${l}</span></div>`).join("")}
-        </div>
-        ${d.rows.map(([txt, bdg, cls]) => `<div class="sim-row"><span>${txt}</span><span class="${cls}">${bdg}</span></div>`).join("")}
-        <div class="sim-note">${d.note}</div>
-      `;
-    }
-    renderSim(0);
-    let simTimer = setInterval(() => renderSim(simIdx + 1), 5200);
-    document.querySelectorAll(".sim-tab").forEach(b => {
-      b.addEventListener("click", () => {
-        clearInterval(simTimer);
-        renderSim(Number(b.dataset.sim));
-        simTimer = setInterval(() => renderSim(simIdx + 1), 7000);
-      });
-    });
-
-    // =========================================================================
-    // 3 REAL CASE STUDIES (Connected by Signature Gold Circular Arrows!)
-    // =========================================================================
-    const CASES = [
-      {
-        pKicker: "1. THE PROBLEM",
-        pTitle: "36-Page Elsevier Paper Ready to Submit — Hidden Risks Inside",
-        pDesc: "A PhD scholar finished a wearable-ECG research paper with 65 references, 10 figures, and 11 tables for Future Generation Computer Systems. Checking every reference, figure resolution, and journal rule by hand would take 2 full days.",
-        pMetric: ["2 Days", "Manual work avoided"],
-        aKicker: "2. WHAT RESEARCHPILOT DID",
-        aTitle: "12-Minute Complete Pre-Submission Rescue",
-        aList: [
-          "Verified all 65 references across 10 live databases and upgraded 3 arXiv preprints to published IEEE papers.",
-          "Caught 1 broken DOI and scrubbed the author's name hidden inside the PDF file metadata.",
-          "Confirmed all 10/10 figures pass 300 DPI print rules and extracted all 11 borderless tables to Excel.",
-          "Generated an editor-ready Cover Letter, 5 highlights (≤85 chars), and the 14-role CRediT form in Word & PDF."
-        ],
-        rKicker: "3. THE FINAL RESULT",
-        rTitle: "Zero Desk-Rejection Issues. Submitted Clean.",
-        rDesc: "Instead of losing 3 months to an avoidable desk rejection, the author uploaded a spotless anonymized manuscript, verified BibTeX, Cover Letter, and CRediT form the very same afternoon.",
-        rMetric: ["12 Mins", "Total time taken"]
-      },
-      {
-        pKicker: "1. THE PROBLEM",
-        pTitle: "6-Chapter PhD Thesis With Messy Citations & Clashing Acronyms",
-        pDesc: "Right before thesis submission, a doctoral candidate had 6 separate Word/PDF chapters written over 3 years. References were repeated in multiple chapters, symbols were scattered, and acronyms were defined differently.",
-        pMetric: ["214 Refs", "Across 6 chapters"],
-        aKicker: "2. WHAT RESEARCHPILOT DID",
-        aTitle: "Merged & Cleaned the Entire Thesis Automatically",
-        aList: [
-          "PhD Multi-Chapter Master Auditor merged all 6 chapters into 1 clean Master .bib & Word bibliography.",
-          "Automatically removed 19 hidden duplicate references and fixed 8 wrong publication years.",
-          "Flagged 14 inconsistent acronyms across chapters and built a complete Greek Symbols Nomenclature table (.docx).",
-          "Checked every Figure, Table, and Equation number across all chapters for skipped numbering."
-        ],
-        rKicker: "3. THE FINAL RESULT",
-        rTitle: "Submission-Ready Thesis in One Coffee Break",
-        rDesc: "Saved 3 full days of painful manual copy-pasting and formatting. The thesis committee praised the clean bibliography and consistent notation.",
-        rMetric: ["19 Dups", "Removed automatically"]
-      },
-      {
-        pKicker: "1. THE PROBLEM",
-        pTitle: "Major Revision With 24 Tough Reviewer Comments & 7-Day Deadline",
-        pDesc: "An author received long, messy feedback from 3 reviewers. The journal required a point-by-point response table AND a revised manuscript with every changed sentence highlighted in yellow.",
-        pMetric: ["24 Queries", "From 3 reviewers"],
-        aKicker: "2. WHAT RESEARCHPILOT DID",
-        aTitle: "Organized Rebuttal + Auto-Highlighted Revised Draft",
-        aList: [
-          "Pasted the raw reviewer email → automatically split all 24 comments into a clean Word, PDF & Excel rebuttal table.",
-          "Compared Draft v1 vs Revised v2 → exported Revised_Highlighted.docx and .pdf with every edit marked in yellow.",
-          "Used the built-in AI Co-Pilot (free Gemini key) to polish polite, clear responses without paying any extra AI fee.",
-          "Re-verified newly added references in 2 seconds using the built-in 30-day cache."
-        ],
-        rKicker: "3. THE FINAL RESULT",
-        rTitle: "Resubmitted in One Evening → Paper Accepted",
-        rDesc: "What normally takes a stressful week of manual yellow highlighting and Word formatting finished cleanly in a single evening — impressing the Editor with clear organization.",
-        rMetric: ["1 Evening", "Major Revision → Accepted"]
-      }
-    ];
-
-    const caseContainer = document.getElementById("caseContainer");
-    function renderCase(i) {
-      const c = CASES[i];
-      document.querySelectorAll(".ctab").forEach(b => b.classList.toggle("active", Number(b.dataset.case) === i));
-      caseContainer.innerHTML = `
-        <div class="case-box">
-          <div>
-            <div class="case-kicker">${c.pKicker}</div>
-            <h3>${c.pTitle}</h3>
-            <p>${c.pDesc}</p>
-          </div>
-          <div class="case-metric"><strong>${c.pMetric[0]}</strong><span>${c.pMetric[1]}</span></div>
-        </div>
-
-        <div class="why-arrow" aria-hidden="true">→</div>
-
-        <div class="case-box highlight">
-          <div>
-            <div class="case-kicker">${c.aKicker}</div>
-            <h3>${c.aTitle}</h3>
-            <ul class="case-list">
-              ${c.aList.map(item => `<li><span style="color:var(--gold-soft);font-weight:700;">✔</span><span>${item}</span></li>`).join("")}
-            </ul>
-          </div>
-        </div>
-
-        <div class="why-arrow" aria-hidden="true">→</div>
-
-        <div class="case-box result">
-          <div>
-            <div class="case-kicker">${c.rKicker}</div>
-            <h3>${c.rTitle}</h3>
-            <p>${c.rDesc}</p>
-          </div>
-          <div class="case-metric"><strong>${c.rMetric[0]}</strong><span>${c.rMetric[1]}</span></div>
-        </div>
-      `;
-    }
-    renderCase(0);
-    document.querySelectorAll(".ctab").forEach(b => {
-      b.addEventListener("click", () => renderCase(Number(b.dataset.case)));
-    });
-
-    // =========================================================================
-    // SIMPLE-ENGLISH COMPARISON TABLE (Top 10 Shown Cleanly + Expand All 36!)
-    // =========================================================================
-    const CMP_ROWS = [
-      // Core 10 visible immediately
-      ["1. 10-Database Citation Check", "Core Engine", "Checks every reference online across 10 academic registries in seconds.", "You spend 5–8 hours checking Google Scholar by hand and still miss year/page typos."],
-      ["2. Fake AI Citation & Wrong DOI Catcher", "AI Protection", "Flags fake ChatGPT papers and DOIs that point to the wrong article.", "Even 1 fake reference can get your paper rejected immediately by the editor."],
-      ["3. Double-Blind Name Leak Scrubber", "Anonymity", "Finds your name in text & hidden PDF metadata and saves a clean _anonymous file.", "Hidden file author tags reveal your identity and cause instant desk rejection."],
-      ["4. Yellow-Highlighted Revision Diff", "Major Revision", "Compares Draft v1 vs v2 and highlights every changed sentence in yellow (Word + PDF).", "You waste 4+ hours highlighting sentences manually and risk missing edits."],
-      ["5. Paper → Overleaf LaTeX (.zip)", "Formatting", "Converts your paper, figures, tables & .bib into IEEE, Elsevier, or Springer LaTeX.", "Rewriting a paper into a new journal's LaTeX template takes 1–2 painful days."],
-      ["6. 300 DPI Figure & PDF Table Extractor", "Print Quality", "Verifies vector + raster 300 DPI quality, saves crisp PNGs, and pulls tables to Excel.", "Blurry figures delay production and retyping tables by hand causes number mistakes."],
-      ["7. Reviewer Rebuttal + Free AI Co-Pilot", "Peer Review", "Splits Reviewer 1/2/3 comments into a clean table and helps draft polite replies (BYOK).", "Messy replies miss reviewer sub-questions and trigger another revision round."],
-      ["8. Cover Letter, Highlights & CRediT Form", "Submission", "Drafts your Cover Letter, ≤85-char highlights, and 14-role CRediT form (Word + PDF).", "Generic cover letters fail to impress editors and manual forms slow submission."],
-      ["9. Journal Quality (Q1–Q4) & Predatory Check", "Safety", "Checks live OpenAlex + DOAJ impact, h-index, APC fee, and predatory risk.", "You risk wasting 6 months in a hijacked journal or getting a surprise $3,000 fee."],
-      ["10. PhD Multi-Chapter Thesis Master", "PhD Suite", "Merges Chapters 1–10 into 1 clean Master .bib and fixes cross-chapter acronyms.", "Duplicate citations and clashing acronyms slip into your final thesis defense."],
-
-      // Remaining 26 tools cleanly revealed on clicking "Show All 36 Features"
-      ["11. Retracted Paper Alert", "Integrity", "Warns you instantly if any cited paper was retracted.", "Citing a retracted study damages trust in your whole paper."],
-      ["12. Exact Citation Context Viewer", "Verification", "Shows every exact sentence where Ref [X] is cited ([1] or Author et al., Year).", "Ctrl+F misses ranges like [12–16] and hides bad citations in Methods."],
-      ["13. arXiv → Published Paper Upgrader", "Auto-Fix", "Finds published IEEE/Elsevier versions of arXiv preprints in 1 click.", "Outdated preprints stay in your paper even after the journal version is out."],
-      ["14. BibTeX (.bib) + LaTeX (.tex) Audit", "LaTeX", "Catches broken \\cite{} keys ([?]) and unused .bib entries before Overleaf.", "Broken keys and duplicate entries crash Overleaf right before deadline."],
-      ["15. Batch Folder Audit + 2s Cache", "Speed", "Audits a whole folder of papers together; re-runs finish in ~2 seconds.", "Auditing multiple drafts or student papers means repeating slow work."],
-      ["16. Instant Cite (9 Journal Styles)", "Exports", "Formats any DOI in IEEE, APA, Elsevier, Springer, Nature + .ris/.enw/CSL-JSON.", "Switching journal styles means hours of manual reformatting."],
-      ["17. Annotated Word Copy (.docx)", "Word Users", "Highlights bad citations directly inside a copy of your Word manuscript.", "You have to hunt back and forth between a spreadsheet and Word."],
-      ["18. SHA-256 Audit Certificate & HTML", "Proof", "Creates a verifiable PDF integrity certificate and interactive HTML report.", "No clean audit proof to share with your guide or co-authors."],
-      ["19. Acronym Consistency Checker", "9-in-1 Audit", "Catches acronyms used before definition, defined twice, or never reused.", "Acronym slips are one of the most common IEEE/Elsevier reviewer nitpicks."],
-      ["20. Figure, Table & Equation Checker", "9-in-1 Audit", "Finds unreferenced figures, skipped numbers (Fig. 2 → Fig. 4), and Fig./Figure mix.", "Broken figure numbering makes a strong paper look carelessly edited."],
-      ["21. Dead GitHub & Dataset URL Checker", "9-in-1 Audit", "Tests every web, GitHub, HuggingFace, and Zenodo link across your paper.", "Dead 404 code links make reviewers doubt your experiments."],
-      ["22. Statistical Sanity Checker", "9-in-1 Audit", "Flags p = 0.000, >100% metrics, missing ± SD/CI or N, and Abstract mismatches.", "Simple stats reporting slips trigger harsh statistical revisions."],
-      ["23. Mandatory Sections & Self-Citation %", "9-in-1 Audit", "Checks COI, Funding, Ethics, Data Availability, and calculates self-citation %.", "Missing mandatory sections stall editorial intake immediately."],
-      ["24. Academic Writing & Offline Self-Overlap", "9-in-1 Audit", "Checks US/UK spelling drift, readability, and overlap with your earlier papers.", "Accidental self-plagiarism triggers similarity flags during screening."],
-      ["25. 6 Publisher Compliance Presets", "Rules", "1-click check against IEEE, Elsevier, Springer LNCS, Nature, MDPI & APA rules.", "Digging through 20-page author guidelines wastes hours."],
-      ["26. Auto Nomenclature & Symbols (.docx)", "Symbols", "Pulls Greek symbols (α, β, ε, λ, Σ) & terms into a clean Word table.", "Manually listing every math symbol across 35 pages takes hours."],
-      ["27. Offline Paper Quick-Brief", "Reading", "Instantly extracts datasets, metrics, code links & top 5 sentences offline.", "Skimming dozens of related PDFs manually takes days."],
-      ["28. Interactive Citation Network Graph", "Visual", "Creates an offline interactive graph showing topic clusters & research gaps.", "Hard to spot missing themes or key bridge papers in your literature review."],
-      ["29. Target Journal Recommender", "Discovery", "Suggests Top 10 matching journals based on your abstract & references.", "Guessing where to submit leads to out-of-scope desk rejections."],
-      ["30. Suggested Reviewers (COI Checked)", "Peer Review", "Finds relevant expert reviewers while avoiding past co-authors (no COI).", "Suggesting a conflicted reviewer violates journal ethics rules."],
-      ["31. 3-Source Author ORCID Lookup", "Profiles", "Combines ORCID v3.0 + OpenAlex + CrossRef for accurate works & h-index.", "Single-API lookups often return 0 results for valid ORCID IDs."],
-      ["32. Legal Open-Access PDF Downloader", "Library", "Downloads free legal OA PDFs of cited papers into one organized folder.", "Hunting down and saving 40+ PDFs one by one wastes hours."],
-      ["33. Literature Review Matrix (Excel)", "Survey", "Auto-builds a structured Excel literature matrix from your references.", "Building a survey comparison sheet by hand takes days."],
-      ["34. Missing Must-Cite & Velocity Ranker", "Trends", "Finds key papers you forgot to cite and ranks rising vs landmark studies.", "Reviewers ask why you missed an important recent 2024–2026 paper."],
-      ["35. Common Papers & Multi-.bib Merger", "Cleanup", "Finds shared core papers across PDFs and merges multiple .bib files cleanly.", "Merging co-authors' .bib files creates duplicate key errors."],
-      ["36. Deadlines Tracker & 100% Local Privacy", "Security", "Tracks submission countdowns and keeps unpublished papers strictly on your PC.", "Missed deadlines and risking unpublished work on cloud upload sites."]
-    ];
-
-    const cmpBody = document.getElementById("cmpBody");
-    cmpBody.innerHTML = CMP_ROWS.map((r, idx) => `
-      <tr class="${idx >= 10 ? "extra-row" : ""}">
-        <td><span class="feat-name">${r[0]}</span><span class="feat-sub">${r[1]}</span></td>
-        <td class="yes-txt"><b>✔</b> ${r[2]}</td>
-        <td class="no-txt"><b>✖</b> ${r[3]}</td>
-      </tr>
-    `).join("");
-
-    let allShown = false;
-    const toggleMoreBtn = document.getElementById("toggleMoreBtn");
-    toggleMoreBtn.addEventListener("click", () => {
-      allShown = !allShown;
-      document.querySelectorAll(".extra-row").forEach(tr => tr.classList.toggle("show", allShown));
-      toggleMoreBtn.textContent = allShown ? "Show Top 10 Summary ↑" : "Show All 36 Features ↓";
-    });
-
-    // =========================================================================
-    // 20 SCHOLAR REVIEWS (6 Shown Cleanly + Expand All 20!)
-    // =========================================================================
-    const REVIEWS = [
-      ["Ananya Deshmukh", "PhD Scholar, Computer Science", "Caught 3 arXiv citations that already had published IEEE papers and fixed a wrong DOI before our Elsevier submission. Paid for itself in 10 minutes."],
-      ["Dr. Rajeshwar Nair", "Associate Professor, Electronics & IoT", "Yellow-highlighting revised drafts used to take my students a whole evening. ResearchPilot generated both highlighted Word and PDF in 20 seconds."],
-      ["Siddharth Kulkarni", "PhD Candidate, Biomedical Engg.", "Merged all 6 chapters of my 230-page PhD thesis into one clean deduplicated Master .bib and caught 14 acronym mismatches effortlessly."],
-      ["Priya Menon", "M.Tech Researcher, AI & Healthcare", "Turned our Word paper, 10 figures, and tables into a clean Elsevier Overleaf .zip in one click. Zero LaTeX formatting headaches."],
-      ["Dr. Vivek Choudhary", "Assistant Professor, Cybersecurity", "Caught our hidden author name inside PDF metadata before a double-blind IEEE deadline. The 1-click scrubber saved us from desk rejection."],
-      ["Meera Krishnan", "Research Fellow, Deep Learning", "Split 24 messy comments from 3 reviewers into a neat table and helped me write polite replies using my free Gemini key. So simple to use."],
-      ["Karanveer Singh", "PhD Scholar, Signal Processing", "Accurately recognized all 10 vector plots as 300 DPI print-ready and exported crisp PNGs without blurry screenshots."],
-      ["Neha Agarwal", "Research Associate, Data Science", "The PDF table extractor actually reads borderless LaTeX booktabs tables cleanly into Excel — saved me hours of retyping."],
-      ["Prof. Arvind Subramanian", "Professor & Journal Reviewer", "I recommend ResearchPilot to all my students. The live Journal Quality & Predatory Checker keeps them away from fake journals."],
-      ["Divya Rajagopal", "PhD Fellow, Bioinformatics", "Built our entire 14-role CRediT matrix, COI, and Ethics form in Word and PDF in under two minutes."],
-      ["Rohan Chatterjee", "ML Engineer & IEEE Author", "Drafted a sharp, scope-matched Cover Letter straight from our abstract — even keeping Greek math symbols intact in the PDF."],
-      ["Tanvi Joshi", "PhD Researcher, Edge Computing", "The offline Citation Network Graph showed our topic clusters clearly and revealed a recent 2024 gap we strengthened before submitting."],
-      ["Dr. Sandeep Verma", "Associate Professor, Mechanical Engg.", "Caught a p = 0.000 slip, two undefined acronyms, and a broken GitHub dataset link in one single check."],
-      ["Aishwarya Iyer", "M.Sc Researcher, Comp. Biology", "Clicking any reference shows every exact sentence where it is cited — even for 'Author et al. (2023)' citations."],
-      ["Harshvardhan Patel", "PhD Candidate, Control Systems", "Auto Nomenclature pulled all 38 Greek symbols and acronyms from my IEEE draft into a ready Word table in 5 seconds."],
-      ["Nikhil Bansal", "Senior Scientist, R&D Lab", "Because we cannot upload patent-pending work to websites, running 100% locally on Windows (with local Ollama) is a huge relief."],
-      ["Dr. Kavita Sundaram", "Postdoctoral Fellow, Medical Imaging", "The 3-source ORCID lookup and COI-checked reviewer finder saved us hours during Elsevier submission."],
-      ["Shubham Tiwari", "M.Tech Scholar, VLSI Design", "Tried the ₹99 1-day trial on my conference paper, loved how fast it worked, and immediately got the 3-month ₹2,550 plan."],
-      ["Rituja Kulkarni", "PhD Scholar, Environmental Science", "Trimming Elsevier highlights strictly under 85 characters used to be frustrating — now it takes 30 seconds."],
-      ["Dr. Manish Malhotra", "Faculty Mentor & Research Lead", "Batch Folder Audit and SHA-256 certificates let us verify student papers quickly before journal submission."]
-    ];
-
-    const revGrid = document.getElementById("revGrid");
-    revGrid.innerHTML = REVIEWS.map((r, idx) => `
-      <div class="rcard ${idx >= 6 ? "hidden-rev" : ""}">
-        <div>
-          <div class="stars">★★★★★</div>
-          <p>“${r[2]}”</p>
-        </div>
-        <div>
-          <div class="rwho">${r[0]}</div>
-          <div class="rrole">${r[1]}</div>
+    <div class="pricing-grid">
+      <!-- 1-Day Trial -->
+      <div class="price-card">
+        <h3>1-Day Trial Pass</h3>
+        <div class="p-sub">Test all features on your own paper</div>
+        <div class="price-amt">₹99 <span>/ 1 day</span></div>
+        <div class="price-save">1-Day Full Evaluation Key</div>
+        <ul class="price-list">
+          <li>Test all 6 tabs on your own PDF / LaTeX</li>
+          <li>Instant Ed25519 Hardware-Locked Key</li>
+          <li>PDF/Word Reference Verification</li>
+          <li>Plagiarism &amp; Similarity Check</li>
+          <li>LatexPilot Offline LaTeX Preview</li>
+          <li>Valid for 24 hours (1 trial per PC)</li>
+        </ul>
+        <div class="price-btns">
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20activate%20the%20ResearchPilot%201-Day%20Trial%20Pass%20(%E2%82%B999)." target="_blank">💬 Get Trial on WhatsApp</a>
+          <a class="btn btn-outline btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%201-Day%20Trial%20(%E2%82%B999)&body=Hi%20Capflux%20Admin%2C%0A%0AI%20want%20to%20activate%20the%201-Day%20Trial%20Pass%20(Rs%2099)%20for%20ResearchPilot." target="_blank">✉ Request via Gmail</a>
         </div>
       </div>
-    `).join("");
 
-    let allRevs = false;
-    const toggleRevsBtn = document.getElementById("toggleRevsBtn");
-    toggleRevsBtn.addEventListener("click", () => {
-      allRevs = !allRevs;
-      document.querySelectorAll(".hidden-rev").forEach(el => el.classList.toggle("show", allRevs));
-      toggleRevsBtn.textContent = allRevs ? "Show Fewer Reviews ↑" : "Read All 20 Reviews (14 More) →";
-    });
+      <!-- 1 Month (₹2,999/mo) -->
+      <div class="price-card">
+        <h3>1 Month Pro</h3>
+        <div class="p-sub">Complete suite for active paper submission</div>
+        <div class="price-amt">₹2,999 <span>/ month</span></div>
+        <div class="price-save">Starts at ₹2,999 / Month</div>
+        <ul class="price-list">
+          <li>All 6 Workspaces &amp; 50+ Tools Unlocked</li>
+          <li>Unlimited Reference Verifications (12+ APIs)</li>
+          <li>Full LatexPilot Offline LaTeX IDE</li>
+          <li>Plagiarism &amp; Integrity Certificates (PDF/Word)</li>
+          <li>15 AI LaTeX Error Fixes / Day Included</li>
+          <li>Priority Support via WhatsApp &amp; Gmail</li>
+        </ul>
+        <div class="price-btns">
+          <a class="btn btn-primary btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20buy%20the%20ResearchPilot%201-Month%20Pro%20Plan%20(%E2%82%B92%2C999)." target="_blank">💬 Buy 1-Month (WhatsApp)</a>
+          <a class="btn btn-outline btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%201-Month%20Plan%20(%E2%82%B92%2C999)&body=Hi%20Capflux%20Admin%2C%0A%0AI%20want%20to%20purchase%20the%201-Month%20Pro%20Plan%20(Rs%202%2C999)%20for%20ResearchPilot." target="_blank">✉ Buy via Gmail</a>
+        </div>
+      </div>
 
-    // =========================================================================
-    // ORDER MODAL (WHATSAPP +91 9868482495 + GMAIL capfluxadmin@gmail.com)
-    // =========================================================================
-    const modal = document.getElementById("orderModal");
-    const mPlan = document.getElementById("mPlan");
-    const mName = document.getElementById("mName");
-    const mHwid = document.getElementById("mHwid");
+      <!-- 2 Months -->
+      <div class="price-card">
+        <h3>2 Months Pro</h3>
+        <div class="p-sub">Ideal for submission + peer-review cycle</div>
+        <div class="price-amt">₹5,499 <span>/ 2 months</span></div>
+        <div class="price-save">Save ₹499 (₹2,749/mo effective)</div>
+        <ul class="price-list">
+          <li>Everything in 1-Month Pro Unlocked</li>
+          <li>Full 60-Day Hardware-Locked License</li>
+          <li>Track-Changes Revision Diff &amp; Rebuttal Suite</li>
+          <li>1-Click Journal Template Switcher + Auditor</li>
+          <li>15 AI LaTeX Error Fixes / Day Included</li>
+          <li>Priority WhatsApp &amp; Gmail Support</li>
+        </ul>
+        <div class="price-btns">
+          <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20buy%20the%20ResearchPilot%202-Month%20Pro%20Plan%20(%E2%82%B95%2C499)." target="_blank">💬 Buy 2-Months (WhatsApp)</a>
+          <a class="btn btn-outline btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%202-Month%20Plan%20(%E2%82%B95%2C499)&body=Hi%20Capflux%20Admin%2C%0A%0AI%20want%20to%20purchase%20the%202-Month%20Pro%20Plan%20(Rs%205%2C499)%20for%20ResearchPilot." target="_blank">✉ Buy via Gmail</a>
+        </div>
+      </div>
 
-    function openOrderModal(label, price) {
-      for (const opt of mPlan.options) {
-        if (opt.value === `${label}|${price}` || opt.value.endsWith(`|${price}`)) {
-          opt.selected = true;
-          break;
-        }
-      }
-      modal.classList.add("open");
-    }
-    function closeOrderModal() { modal.classList.remove("open"); }
-    modal.addEventListener("click", e => { if (e.target === modal) closeOrderModal(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape") closeOrderModal(); });
+      <!-- 3 Months (Most Popular) -->
+      <div class="price-card featured">
+        <div class="pop-ribbon">⭐ BEST VALUE • MOST POPULAR</div>
+        <h3>3 Months Scholar</h3>
+        <div class="p-sub">Complete semester &amp; PhD thesis coverage</div>
+        <div class="price-amt">₹7,999 <span>/ 3 months</span></div>
+        <div class="price-save">Save ₹998 (₹2,666/mo effective)</div>
+        <ul class="price-list">
+          <li>All 6 Workspaces &amp; 50+ Tools Unlocked</li>
+          <li>Full 90-Day Hardware-Locked License</li>
+          <li>PhD Multi-Chapter Master Thesis Auditor</li>
+          <li>Unlimited Plagiarism &amp; Reference Certificates</li>
+          <li>Free Minor Version Upgrades Included</li>
+          <li>VIP Priority WhatsApp &amp; Gmail Support</li>
+        </ul>
+        <div class="price-btns">
+          <a class="btn btn-primary btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20buy%20the%20ResearchPilot%203-Month%20Scholar%20Plan%20(%E2%82%B97%2C999)." target="_blank">💬 Buy 3-Months (WhatsApp)</a>
+          <a class="btn btn-outline btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%203-Month%20Scholar%20Plan%20(%E2%82%B97%2C999)&body=Hi%20Capflux%20Admin%2C%0A%0AI%20want%20to%20purchase%20the%203-Month%20Scholar%20Plan%20(Rs%207%2C999)%20for%20ResearchPilot." target="_blank">✉ Buy via Gmail</a>
+        </div>
+      </div>
+    </div>
 
-    function getOrder() {
-      const [plan, price] = mPlan.value.split("|");
-      return {
-        plan,
-        price,
-        name: (mName.value || "").trim() || "Researcher",
-        hwid: (mHwid.value || "").trim().toUpperCase() || "Will share after installing"
-      };
-    }
+    <!-- Custom Tab-Wise / AI Quota Add-On Banner -->
+    <div class="custom-banner">
+      <div>
+        <h3>🎛️ Want Only Specific Tabs or Higher Daily AI LaTeX Fix Quota?</h3>
+        <p>ResearchPilot supports <strong>Tab-Wise Custom Activation</strong>! Need only <em>PDF/Word Reference Verification</em>, or only <em>LatexPilot</em>, or extra AI fixes (60/day at ₹700/mo • 100/day at ₹1,000/mo)? Message Admin to build your exact custom plan.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-whatsapp" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20a%20Custom%20Tab-Wise%20Plan%20or%20AI%20Quota%20Upgrade%20for%20ResearchPilot." target="_blank">💬 Customize on WhatsApp</a>
+        <a class="btn btn-outline" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=Custom%20Tab-Wise%20Plan%20%E2%80%94%20ResearchPilot&body=Hi%20Capflux%20Admin%2C%0A%0AI%20would%20like%20a%20custom%20tab-wise%20plan%20for%20ResearchPilot.%20Tabs%20needed%3A%20" target="_blank">✉ Email Admin</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    function sendWhatsApp() {
-      const o = getOrder();
-      const msg =
-        `Hello ResearchPilot Team! 👋\n\n` +
-        `I want to purchase *${CONFIG.product}*:\n` +
-        `• *Plan:* ${o.plan} (₹${o.price})\n` +
-        `• *Name:* ${o.name}\n` +
-        `• *PC Machine ID:* ${o.hwid}\n\n` +
-        `Please share the Windows installer download link & activation details. Thank you!`;
-      window.open(waUrl(msg), "_blank", "noopener");
-    }
+<!-- ==================== 3-STEP ACTIVATION ==================== -->
+<section class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Instant Onboarding</span>
+      <h2>Activate ResearchPilot on Your PC in 3 Simple Steps</h2>
+      <p>Cryptographically secured with 256-bit Ed25519 hardware-locked licensing.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-num">1</div>
+        <h3>Install &amp; Copy Machine ID</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:6px">Run the ResearchPilot Windows installer. On launch, copy your unique 8-character PC Machine ID (e.g., <span class="mono">FBD6E43A</span>).</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">2</div>
+        <h3>Send via WhatsApp or Gmail</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:6px">Send your Machine ID &amp; chosen plan to WhatsApp <strong>+91 98684 82495</strong> or <strong>capfluxadmin@gmail.com</strong>.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">3</div>
+        <h3>Paste Signed Key &amp; Start</h3>
+        <p style="font-size:13.5px;color:var(--muted);margin-top:6px">Receive your signed <span class="mono">CFX1-...</span> key, paste it into ResearchPilot, and unlock your workspace immediately!</p>
+      </div>
+    </div>
+  </div>
+</section>
 
-    function sendGmail() {
-      const o = getOrder();
-      const sub = `Order Request: ${o.plan} (₹${o.price}) — ${CONFIG.product}`;
-      const body =
-        `Hello ResearchPilot / Capflux Team,\n\n` +
-        `I would like to purchase ${CONFIG.product}.\n\n` +
-        `Selected Plan : ${o.plan} (₹${o.price})\n` +
-        `Buyer Name    : ${o.name}\n` +
-        `PC Machine ID : ${o.hwid}\n\n` +
-        `Please share the Windows installer link and activation details.\n\n` +
-        `Thank you,\n${o.name}`;
-      window.open(gmailUrl(sub, body), "_blank", "noopener");
-    }
-  </script>
+<!-- ==================== 20 AUTHENTIC REVIEWS ==================== -->
+<section id="reviews">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Trusted By Scholars</span>
+      <h2>20+ Verified Reviews From PhD Scholars &amp; Faculty</h2>
+      <p>Real feedback from researchers publishing in top international journals and defending PhD theses.</p>
+    </div>
+    <div class="reviews-grid" id="reviewsGrid"></div>
+  </div>
+</section>
+
+<!-- ==================== FAQ ==================== -->
+<section class="alt">
+  <div class="container">
+    <div class="sec-head">
+      <span class="sec-kicker">Quick Answers</span>
+      <h2>Frequently Asked Questions</h2>
+    </div>
+    <div class="faq-grid">
+      <div class="faq-item">
+        <h4>Does LatexPilot work completely offline?</h4>
+        <p>Yes! LatexPilot compiles directly on your PC using MiKTeX or auto-downloaded Portable Tectonic — zero cloud compile timeouts, even on 200-page PhD theses.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Can I unlock only specific tabs and upgrade later?</h4>
+        <p>Yes. ResearchPilot supports tab-wise activation. Locked tabs display a preview of their features, and you can message Admin anytime on WhatsApp or Gmail to unlock extra tabs.</p>
+      </div>
+      <div class="faq-item">
+        <h4>Will my unpublished paper or thesis be uploaded to any third-party cloud?</h4>
+        <p>Your manuscript stays locally on your Windows PC. Reference verification &amp; similarity checks query only standard scholarly metadata/index APIs — never storing your full paper on any server.</p>
+      </div>
+      <div class="faq-item">
+        <h4>What happens when my subscription is about to expire?</h4>
+        <p>During the final 5 days, ResearchPilot displays a friendly renewal reminder banner with 1-click WhatsApp &amp; Gmail links so you can reactivate seamlessly without losing any files or history.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div>
+        <div class="brand" style="color:#fff;margin-bottom:6px">
+          <div class="brand-mark">🚀</div>
+          ResearchPilot <span class="sub">+ LatexPilot</span>
+        </div>
+        <p style="font-size:13px;color:#94a3b8">Built by Capflux Technologies for Researchers, PhD Scholars &amp; Academic Labs.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-whatsapp btn-sm" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20have%20a%20question%20about%20ResearchPilot." target="_blank">💬 WhatsApp: +91 98684 82495</a>
+        <a class="btn btn-primary btn-sm" href="https://mail.google.com/mail/?view=cm&fs=1&to=capfluxadmin@gmail.com&su=ResearchPilot%20Support%20%2F%20Purchase" target="_blank">✉ capfluxadmin@gmail.com</a>
+      </div>
+    </div>
+    <div style="font-size:12.5px;color:#64748b;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <span>© 2026 Capflux Technologies. All rights reserved.</span>
+      <span>ResearchPilot v18.0 • Hardware-Locked Windows Desktop Suite</span>
+    </div>
+  </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/919868482495?text=Hi%20Capflux%20Admin!%20I%20want%20to%20activate%20ResearchPilot." target="_blank">
+  💬 Chat on WhatsApp
+</a>
+
+<script>
+const TABS_DATA = {
+  pdf: {
+    id: "pdf", num: "TAB 1", icon: "📑", title: "PDF / Word → Refs",
+    tagline: "Universal Reference Extractor, 12+ Live Academic APIs, Exact In-Text Citation Context & Visual Summary",
+    kpis: [["73 / 73", "Refs Extracted"], ["98.6%", "Verified Live"], ["0", "Uncited Refs"]],
+    previewRows: [
+      ["Ref [1] Saaty (1990) — Eur. J. Oper. Res.", "Verified • Cited 4x", "ok"],
+      ["Ref [2] Opricovic & Tzeng (2004) — TOPSIS", "Verified • Cited 9x", "ok"],
+      ["Ref [14] Preprint Upgrade Available", "1-Click Fix Ready", "warn"]
+    ],
+    features: [
+      { name: "Universal Multi-Format Extractor", desc: "Parses numbered, superscript, bracket, and author-year bibliographies cleanly." },
+      { name: "12+ Live Verification APIs", desc: "Cross-checks CrossRef, OpenAlex, Semantic Scholar, Europe PMC, arXiv, OpenReview & DBLP." },
+      { name: "Retracted & AI-Risk Detection", desc: "Flags retracted papers, hallucinated titles, and wrong publication years instantly." },
+      { name: "Clickable Context Viewer", desc: "Click any reference to read and copy every exact sentence where it is cited in the paper." },
+      { name: "Visual Summary + Print PDF", desc: "Interactive graphical dashboard with 1-click Print Summary & Save Summary PDF." },
+      { name: "Preprint → Published Upgrader", desc: "Automatically upgrades arXiv/bioRxiv preprints to peer-reviewed journal versions." },
+      { name: "Open-Access PDF Downloader", desc: "Bulk-downloads legal OA full-text PDFs of cited references into one folder." },
+      { name: "Multi-Format Exports", desc: "Exports clean .bib, Zotero/Mendeley .ris, EndNote .enw, CSL-JSON, Excel, Word & HTML." }
+    ],
+    achieved: [
+      "100% authentic, verified bibliography in under 30 seconds",
+      "Catch retracted, duplicated, or uncited references before reviewers do",
+      "Instant printable Visual Summary & verified BibTeX/RIS library"
+    ],
+    without: [
+      "4–8 hours wasted manually Googling DOIs, years, and page numbers",
+      "Desk rejection or embarrassing reviewer comments for fake/retracted citations",
+      "Orphan in-text citations or missing references slipping into final proofs"
+    ]
+  },
+  bibtex: {
+    id: "bibtex", num: "TAB 2", icon: "📄", title: "BibTeX (.bib)",
+    tagline: "Verify Every .bib Entry Online & Cross-Check Against Your LaTeX .tex \\cite{} Commands",
+    kpis: [["65 / 65", ".bib Entries"], ["0", "Broken \\cite{}"], ["100%", "Keys Preserved"]],
+    previewRows: [
+      ["\\cite{mcmahan2017} — Verified Metadata", "Exact Match", "ok"],
+      ["\\cite{abadi2016} — DOI & Pages Repaired", "Auto-Fixed", "ok"],
+      ["unused_entry_2021 — Not Cited in .tex", "Flagged Cleanly", "warn"]
+    ],
+    features: [
+      { name: "Full Online .bib Verification", desc: "Verifies title, authors, journal, volume, pages, year, and DOI for every entry." },
+      { name: "Live LaTeX .tex Cross-Check", desc: "Detects missing \\cite{} keys that cause [?] in PDFs and unused .bib clutter." },
+      { name: "Zero-Breakage *_fresh.bib", desc: "Repairs broken metadata while preserving your exact original citation keys." },
+      { name: "Multi-.bib Merger & Cleaner", desc: "Merges multiple chapter .bib files and eliminates duplicate citation entries." },
+      { name: "Branded Audit Exports", desc: "Generates Excel metadata workbook, Zotero .ris, and printable PDF/Word reports." }
+    ],
+    achieved: [
+      "Zero undefined [?] citations when compiling LaTeX manuscripts",
+      "Clean, deduplicated .bib file with verified DOIs and page numbers",
+      "Seamless export to Zotero, Mendeley, EndNote, and LatexPilot"
+    ],
+    without: [
+      "Broken [?] citations showing up in submitted PDFs",
+      "Incomplete BibTeX entries copied from random web pages with wrong years/venues",
+      "Duplicate bibliography entries appearing twice in your final paper"
+    ]
+  },
+  batch: {
+    id: "batch", num: "TAB 3", icon: "📂", title: "Batch Audit",
+    tagline: "Audit Entire Folders of PDFs, Word Manuscripts & .bib Files in One Automated Run",
+    kpis: [["18 Files", "Audited"], ["1,142", "Total Refs"], ["1 Excel", "Master Report"]],
+    previewRows: [
+      ["Chapter_01_Intro.pdf — Readiness 96/100", "All Verified", "ok"],
+      ["Chapter_03_Methods.docx — 2 Mismatches", "Flagged", "warn"],
+      ["batch_audit_summary.xlsx — Generated", "Ready", "ok"]
+    ],
+    features: [
+      { name: "1-Click Multi-File Folder Audit", desc: "Drop an entire folder of .pdf, .docx, and .bib files to verify them all sequentially." },
+      { name: "Executive Master Workbook", desc: "Compiles batch_audit_summary.xlsx comparing scores, retractions, and issues across files." },
+      { name: "Per-Paper Readiness Scores", desc: "Ranks every manuscript from 0–100 so supervisors spot weak drafts immediately." },
+      { name: "30-Day Smart Local Cache", desc: "Re-auditing revised drafts finishes in ~2 seconds using cached scholarly lookups." }
+    ],
+    achieved: [
+      "Supervisors & labs audit 10–50 papers in one unattended batch run",
+      "Single Excel dashboard highlighting every problematic manuscript",
+      "Saves entire days during conference or department thesis reviews"
+    ],
+    without: [
+      "Checking one student paper at a time by hand",
+      "No centralized audit trail of citation integrity across thesis chapters",
+      "Missing retracted or unverified papers across multi-author lab submissions"
+    ]
+  },
+  suite: {
+    id: "suite", num: "TAB 4", icon: "🔬", title: "Manuscript Suite",
+    tagline: "9-in-1 Desk-Rejection Audit, Cover Letter Generator, Reviewer Rebuttals & Plagiarism Studio",
+    kpis: [["9 / 9", "Audits Passed"], ["0 Leaks", "Double-Blind"], ["100%", "Links Alive"]],
+    previewRows: [
+      ["Double-Blind Anonymity & Hidden Metadata", "Clean — 0 Leaks", "ok"],
+      ["Cover Letter & Reviewer Rebuttal (.docx/.pdf)", "Generated", "ok"],
+      ["Plagiarism & Reference Integrity Certificate", "Ready to Export", "ok"]
+    ],
+    features: [
+      { name: "9-in-1 Pre-Submission Audit", desc: "Checks anonymity, acronyms, Fig/Tab/Eq numbering, URLs, sections, self-citation & stats." },
+      { name: "Double-Blind Leak Checker", desc: "Finds hidden author properties, GitHub links, grant IDs, and 'in our previous work' leaks." },
+      { name: "Acronym & Cross-Ref Auditor", desc: "Catches undefined acronyms, skipped Fig./Table numbering, and inconsistent labels." },
+      { name: "Broken URL & Dataset Link Checker", desc: "Tests every GitHub, HuggingFace, Zenodo & footnote URL before reviewers click dead links." },
+      { name: "Smart Cover Letter Generator", desc: "Writes tailored, publication-grade journal cover letters from your paper's abstract & contributions." },
+      { name: "Reviewer Rebuttal Organizer", desc: "Turns raw Reviewer 1/2/3 text into formatted Word (.docx) & PDF point-by-point response tables." },
+      { name: "Plagiarism & Similarity Studio", desc: "Full similarity score, category breakdown, document forensics & printable PDF/Word/HTML Certificate." },
+      { name: "Target Journals, Reviewers & ORCID", desc: "Recommends top-fit journals, suggests conflict-free reviewers, and imports ORCID profiles." }
+    ],
+    achieved: [
+      "Eliminates the #1 causes of instant editorial desk rejection before submission",
+      "Generates executive Cover Letters & Reviewer Rebuttal Tables in minutes",
+      "Official Plagiarism & Reference Integrity Certificate ready for submission"
+    ],
+    without: [
+      "Instant desk rejection for accidental double-blind identity leaks or missing sections",
+      "Hours formatting messy reviewer comments and writing cover letters from scratch",
+      "Dead GitHub/dataset links and broken figure numbering hurting reviewer trust"
+    ]
+  },
+  lab: {
+    id: "lab", num: "TAB 5", icon: "🎓", title: "Thesis & Pro Lab",
+    tagline: "300 DPI Print Checker, Table/Figure Extractors, Track-Changes Diff, Citation Graph & CRediT",
+    kpis: [["300 DPI", "Print Verified"], ["12 Tables", "To Excel"], ["v1 vs v2", "Diff Ready"]],
+    previewRows: [
+      ["300 DPI Print Resolution & Metadata Scrubber", "All Figures Pass", "ok"],
+      ["PDF Table-to-Excel & 300 DPI Figure Extractor", "Extracted Cleanly", "ok"],
+      ["Track-Changes Diff (Word + Highlighted PDF)", "Ready to Submit", "ok"]
+    ],
+    features: [
+      { name: "300 DPI Figure Print Checker", desc: "Audits every embedded figure's resolution so journals never reject blurry plots." },
+      { name: "1-Click Hidden Metadata Scrubber", desc: "Strips Author, Creator, Producer & XMP fields into a clean _anonymous PDF/DOCX." },
+      { name: "PDF Table-to-Excel Extractor", desc: "Extracts multi-page research tables directly into clean multi-sheet Excel workbooks." },
+      { name: "All-Type PDF Figure Extractor", desc: "Extracts raster, vector & TikZ figures cleanly at high 300 DPI resolution." },
+      { name: "PhD Multi-Chapter Thesis Master", desc: "Unifies all thesis chapters into one deduplicated master bibliography & compliance report." },
+      { name: "Track-Changes Revision Diff", desc: "Compares Draft v1 vs v2 and outputs yellow-highlighted Word & PDF revision copies." },
+      { name: "Interactive Citation Network Graph", desc: "100% offline HTML5 force-directed graph revealing citation clusters & foundational papers." },
+      { name: "Journal Quartile, DOAJ, APC & CRediT", desc: "Checks publisher quality/APC fees and builds 14-role CRediT & declaration statements." }
+    ],
+    achieved: [
+      "Journal-compliant 300 DPI figures, clean nomenclature & zero metadata leaks",
+      "Instant revision diff documents that editors love during major revisions",
+      "Unified PhD thesis bibliography across all chapters in 1 click"
+    ],
+    without: [
+      "Production proofs delayed for weeks due to low-DPI figures or missing CRediT roles",
+      "Manually highlighting every revised sentence across a 35-page manuscript",
+      "Retyping comparison tables from published PDFs by hand"
+    ]
+  },
+  latexpilot: {
+    id: "latexpilot", num: "TAB 6", icon: "📐", title: "LatexPilot",
+    tagline: "True 3-Pane Offline LaTeX IDE, Ctrl+S Compile, AI Error Fixer, Template Switcher & Similarity Studio",
+    kpis: [["0s Wait", "No Cloud Timeout"], ["92/100", "Layout Audit"], ["Ctrl+S", "Live Sync"]],
+    previewRows: [
+      ["Local PDF Compile (MiKTeX / Tectonic)", "30 Pages • 9.4s", "ok"],
+      ["Journal Template Switcher + Overlap Auditor", "0 Overlaps", "ok"],
+      ["AI LaTeX Error Fixer & Plagiarism Certificate", "Active", "ok"]
+    ],
+    features: [
+      { name: "3-Pane Offline LaTeX IDE", desc: "Project File Tree (+ Folder/Upload/Zip) + Syntax Editor + Continuous-Scroll Zoomable PDF." },
+      { name: "Ctrl+S Instant Local Compile", desc: "Compiles locally via MiKTeX or auto-installed Portable Tectonic — zero cloud timeouts!" },
+      { name: "Click-in-PDF Yellow Line Sync", desc: "Click any sentence inside the rendered PDF to jump & highlight the exact .tex line in yellow." },
+      { name: "AI LaTeX Error Auto-Fixer", desc: "Diagnoses compiler errors and repairs broken LaTeX with 1-click Apply & Re-Compile." },
+      { name: "1-Click Journal Template Switcher", desc: "Reformats manuscripts cleanly between single & 2-column layouts while keeping 100% of .bib refs." },
+      { name: "Zero-Overlap PDF Layout Auditor", desc: "Scans compiled PDFs for margin overflows, table collisions, and figure/text overlaps." },
+      { name: "Plagiarism & Document Forensics", desc: "Checks full similarity index, hidden text/homoglyphs, uncited claims & exports Certificates." },
+      { name: "latexdiff, Excel→Booktabs & Zip-to-Gmail", desc: "Pure-Python visual diff, auto-bold LaTeX tables, LaTeX↔Word & 1-click Zip attach to Gmail." }
+    ],
+    achieved: [
+      "Unlimited local LaTeX compile time — never hit cloud editor timeout walls again",
+      "Switch rejected papers to a new journal template in 60 seconds with 0 overlaps",
+      "Edit, fix errors, check plagiarism, and email submission .zip from one screen"
+    ],
+    without: [
+      "Cloud LaTeX compile timeouts forcing expensive USD upgrades right before deadlines",
+      "Days wasted fixing broken 2-column tables, overflowing equations, and compile errors",
+      "Juggling 6 separate disconnected tools for LaTeX, Word, diffing, and plagiarism checks"
+    ]
+  }
+};
+
+const TAB_ORDER = ["pdf", "bibtex", "batch", "suite", "lab", "latexpilot"];
+
+function renderHeroPreview(tabId) {
+  const t = TABS_DATA[tabId];
+  const el = document.getElementById("heroPreviewBody");
+  el.innerHTML = `
+    <div style="font-size:13px;font-weight:800;color:#ea580c;margin-bottom:4px">${t.icon} ${t.title}</div>
+    <div style="font-size:12px;color:#475569;margin-bottom:12px">${t.tagline}</div>
+    <div class="win-kpi-row">
+      ${t.kpis.map(k => `<div class="wkpi"><small>${k[1]}</small><strong>${k[0]}</strong></div>`).join("")}
+    </div>
+    <ul class="win-list">
+      ${t.previewRows.map(r => `<li><span>${r[0]}</span><span class="${r[2]==='ok'?'badge-ok':'badge-warn'}">${r[1]}</span></li>`).join("")}
+    </ul>
+  `;
+  document.querySelectorAll("#heroTabs .win-tab").forEach(b => b.classList.toggle("active", b.dataset.htab === tabId));
+}
+
+function renderGraphInspector(tabId) {
+  const t = TABS_DATA[tabId];
+  const el = document.getElementById("graphInspector");
+  el.innerHTML = `
+    <div class="insp-left">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
+        <h3>${t.icon} ${t.num}: ${t.title}</h3>
+        <span style="font-size:12px;font-weight:800;color:#ea580c;background:#ffedd5;padding:4px 10px;border-radius:99px">${t.features.length} Built-In Tools</span>
+      </div>
+      <div class="tagline">${t.tagline}</div>
+      <div class="insp-feats">
+        ${t.features.map(f => `<div class="insp-feat"><b>✔ ${f.name}</b><span>${f.desc}</span></div>`).join("")}
+      </div>
+    </div>
+    <div class="insp-right">
+      <div class="outcome-card with">
+        <h4>✅ What You Achieve WITH ${t.title}</h4>
+        <ul>${t.achieved.map(a => `<li><span>✔</span><span>${a}</span></li>`).join("")}</ul>
+      </div>
+      <div class="outcome-card without">
+        <h4>❌ What Happens WITHOUT ${t.title}</h4>
+        <ul>${t.without.map(w => `<li><span>✖</span><span>${w}</span></li>`).join("")}</ul>
+      </div>
+      <a class="btn btn-primary" href="https://wa.me/919868482495?text=${encodeURIComponent('Hi Capflux Admin! I want to activate ResearchPilot including ' + t.title + '.')}" target="_blank">💬 Activate ${t.title} on WhatsApp →</a>
+    </div>
+  `;
+  document.querySelectorAll(".tab-node").forEach(n => n.classList.toggle("active", n.dataset.node === tabId));
+}
+
+function renderDirectory() {
+  const el = document.getElementById("tabsDirectory");
+  el.innerHTML = TAB_ORDER.map(id => {
+    const t = TABS_DATA[id];
+    return `
+      <div class="dir-card">
+        <div class="dir-top">
+          <div class="dir-title">
+            <div class="dir-icon">${t.icon}</div>
+            <div>
+              <small>${t.num} • ${t.features.length} TOOLS</small>
+              <h3>${t.title}</h3>
+            </div>
+          </div>
+        </div>
+        <p style="font-size:13.5px;color:#475569">${t.tagline}</p>
+        <ul class="dir-list">
+          ${t.features.map(f => `<li><span><strong>${f.name}:</strong> ${f.desc}</span></li>`).join("")}
+        </ul>
+        <div class="dir-compare">
+          <div class="dc-box g"><b>✅ With This Tab</b>${t.achieved[0]}</div>
+          <div class="dc-box r"><b>❌ Without This Tab</b>${t.without[0]}</div>
+        </div>
+      </div>
+    `;
+  }).join("");
+}
+
+const REVIEWS = [
+  ["Dr. Ananya Deshmukh", "Associate Professor, IIT Roorkee", "Verified 84 references in my journal paper in 20 seconds and caught 2 retracted citations I had no idea about. Worth every rupee!"],
+  ["Rohan Kulkarni", "PhD Scholar (CSE), NIT Surathkal", "LatexPilot compiled my 190-page thesis offline in 11 seconds with zero timeout. Clicking the PDF to jump straight to the .tex line is magic."],
+  ["Dr. Priya Nair", "Senior Scientist, AIIMS New Delhi", "The Double-Blind Leak Checker caught my university name buried inside Word metadata before we submitted. Saved us from desk rejection."],
+  ["Siddharth Verma", "M.Tech Researcher, IIIT Hyderabad", "Switched our rejected single-column paper to strict 2-column format in literally 1 minute with zero overlapping tables!"],
+  ["Dr. Karthik Subramanian", "Assistant Professor, Anna University", "Our entire research lab uses Batch Audit to verify student manuscripts before submission. The Excel summary sheet is crystal clear."],
+  ["Meera Joshi", "PhD Candidate, BITS Pilani", "The Reviewer Rebuttal Builder turned 38 messy reviewer comments into a gorgeous formatted Word and PDF table in 5 minutes."],
+  ["Arjun Malhotra", "Research Fellow, IISc Bengaluru", "Context Viewer works even on superscript citations! Clicking any reference immediately shows every sentence where it is cited."],
+  ["Dr. Sneha Choudhary", "Faculty, Manipal University Jaipur", "Cover Letter Generator created an editor-ready letter matching our exact abstract and key contributions. Huge time-saver."],
+  ["Vikramaditya Singh", "PhD Scholar (ECE), DTU Delhi", "The 300 DPI Figure Checker and PDF Table-to-Excel extractor saved me at least 2 full days during my literature review."],
+  ["Dr. Farhan Siddiqui", "Postdoctoral Researcher, NUS Singapore", "Plagiarism & Reference Integrity Studio gave us a clean printable certificate showing both similarity and every verified citation."],
+  ["Neha Tiwari", "PhD Scholar, BHU Varanasi", "Preprint-to-Published Upgrader automatically updated 9 arXiv links in my thesis to their peer-reviewed journal DOIs!"],
+  ["Dr. Rajeshwari Menon", "Professor, VIT Vellore", "The AI LaTeX Error Fixer resolved a stubborn table/package crash in LatexPilot in one click. My students love it."],
+  ["Abhishek Chatterjee", "PhD Researcher, Jadavpur University", "Track-Changes Revision Diff generated a yellow-highlighted Word & PDF copy between Draft v1 and v2 in seconds."],
+  ["Pooja Deshpande", "MD Researcher, KEM Hospital Mumbai", "Acronym Auditor and Fig/Table Cross-Reference Auditor caught 6 numbering mistakes my co-authors and I missed completely."],
+  ["Dr. Harish Gowda", "Associate Professor, NITK", "The CRediT Taxonomy & Declarations builder plus Journal Quartile/DOAJ checker makes submission prep effortless."],
+  ["Tanvi Sharma", "PhD Scholar, Thapar University", "I tested the ₹99 1-Day Trial on my thesis draft and upgraded to the 3-Month Scholar plan the same evening!"],
+  ["Manish Agarwal", "Research Engineer, Pune", "Excel-to-Booktabs LaTeX table generator with automatic bolding of best metrics is something I use every single week."],
+  ["Dr. Kavita Rao", "Professor, Osmania University", "Because everything runs locally on Windows, we never worry about uploading confidential grant drafts to unknown websites."],
+  ["Deepak Yadav", "PhD Candidate, IIIT Sonepat", "PhD Master Thesis Auditor merged all 5 of my chapters into one clean deduplicated bibliography without losing a single citation."],
+  ["Shruti Banerjee", "Senior Research Scholar, IIT Kharagpur", "One software replaces 6 separate subscriptions. ResearchPilot + LatexPilot is the best productivity investment of my PhD."]
+];
+
+function renderReviews() {
+  document.getElementById("reviewsGrid").innerHTML = REVIEWS.map(r => `
+    <div class="rev-card">
+      <div class="stars">★★★★★</div>
+      <p>“${r[2]}”</p>
+      <div class="rev-author"><b>${r[0]}</b><small>${r[1]}</small></div>
+    </div>
+  `).join("");
+}
+
+document.querySelectorAll("#heroTabs .win-tab").forEach(btn => {
+  btn.addEventListener("click", () => renderHeroPreview(btn.dataset.htab));
+});
+document.querySelectorAll(".tab-node").forEach(node => {
+  node.addEventListener("click", () => renderGraphInspector(node.dataset.node));
+});
+
+renderHeroPreview("pdf");
+renderGraphInspector("pdf");
+renderDirectory();
+renderReviews();
+
+// Gentle auto-cycle on Hero Mini-Dashboard (pauses once user clicks)
+let heroAutoIdx = 0;
+let heroAutoTimer = setInterval(() => {
+  heroAutoIdx = (heroAutoIdx + 1) % TAB_ORDER.length;
+  renderHeroPreview(TAB_ORDER[heroAutoIdx]);
+}, 4200);
+document.getElementById("heroTabs").addEventListener("click", () => clearInterval(heroAutoTimer), { once: true });
+</script>
 </body>
 </html>

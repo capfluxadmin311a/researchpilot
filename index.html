@@ -255,10 +255,78 @@
       margin-top: 8px; font-size: 11px; font-weight: 700; color: var(--green);
     }
 
-    /* Interactive Selected Tab Detail Inspector */
+    /* Interactive Selected Tab Detail Inspector + Dynamic Jumping Landing Arrow */
+    .landing-arrow-stage {
+      position: relative;
+      height: 112px;
+      margin: 4px 0 -4px;
+      overflow: visible;
+    }
+    .landing-arrow-stage svg {
+      width: 100%;
+      height: 112px;
+      display: block;
+      overflow: visible;
+    }
+    @keyframes dashFlow {
+      to { stroke-dashoffset: -36; }
+    }
+    @keyframes arrowJump {
+      0%, 100% { transform: translate(-50%, -50%) translateY(0px) scale(1); }
+      45% { transform: translate(-50%, -50%) translateY(-10px) scale(1.05); }
+      65% { transform: translate(-50%, -50%) translateY(-2px) scale(0.99); }
+    }
+    @keyframes badgePulse {
+      0%, 100% { box-shadow: 0 8px 24px rgba(234, 88, 12, 0.34), 0 0 0 0 rgba(249, 115, 22, 0.45); }
+      50% { box-shadow: 0 14px 30px rgba(234, 88, 12, 0.44), 0 0 0 10px rgba(249, 115, 22, 0); }
+    }
+    .landing-path-glow {
+      stroke: rgba(249, 115, 22, 0.22);
+      stroke-width: 10;
+      fill: none;
+      stroke-linecap: round;
+    }
+    .landing-path-main {
+      stroke: url(#jumpGrad);
+      stroke-width: 3.8;
+      stroke-dasharray: 10 8;
+      fill: none;
+      stroke-linecap: round;
+      animation: dashFlow 0.9s linear infinite;
+    }
+    .arrow-jump-pill {
+      position: absolute;
+      top: 52%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: linear-gradient(135deg, #ea580c, #f59e0b);
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 2px solid #ffffff;
+      white-space: nowrap;
+      pointer-events: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      animation: arrowJump 1.65s ease-in-out infinite, badgePulse 1.65s ease-in-out infinite;
+      z-index: 4;
+    }
+    .arrow-jump-pill .cnt-dot {
+      background: #ffffff;
+      color: #ea580c;
+      font-weight: 900;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
     .graph-inspector {
-      margin-top: 26px; border-top: 2px dashed var(--border); padding-top: 26px;
+      margin-top: 6px; border: 2px solid #fdba74; border-radius: 18px; padding: 22px;
+      background: linear-gradient(180deg, #fffaf2 0%, #ffffff 30%);
       display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 24px;
+      box-shadow: 0 10px 28px rgba(234, 88, 12, 0.10);
     }
     .insp-left {
       background: var(--bg); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
@@ -480,7 +548,7 @@
     </a>
     <nav class="nav-links">
       <a href="#workflow-graph">Interactive Graph</a>
-      <a href="#all-tabs">All 6 Tabs</a>
+      <a href="#all-tabs">All 7 Tabs</a>
       <a href="#comparison">With vs Without</a>
       <a href="#case-studies">Case Studies</a>
       <a href="#pricing" id="navPlansLink">Plans (₹2,999+)</a>
@@ -497,10 +565,10 @@
 <section class="hero">
   <div class="container hero-grid">
     <div>
-      <div class="pill">⚡ v18.0 Release • Now Includes Offline LatexPilot IDE &amp; Similarity Studio</div>
+      <div class="pill">⚡ v18.0 Release • Now Includes Dedicated PlagiarismPilot &amp; Offline LatexPilot IDE</div>
       <h1>From Raw Draft to <span class="hl">Zero-Rejection Publication</span> — In One Desktop Suite.</h1>
       <p class="lead">
-        <strong>ResearchPilot</strong> brings together <strong>6 complete academic workspaces</strong> and <strong>50+ research tools</strong>: verify every reference online, audit your manuscript for desk-rejection traps, check similarity &amp; document forensics, and compile complex LaTeX papers offline inside <strong>LatexPilot</strong> with zero cloud timeouts.
+        <strong>ResearchPilot</strong> brings together <strong>7 complete academic workspaces</strong> and <strong>50+ research tools</strong>: verify every reference online, audit your manuscript for desk-rejection traps, run deep plagiarism &amp; forensics inside <strong>PlagiarismPilot</strong>, and compile complex LaTeX papers offline inside <strong>LatexPilot</strong>.
       </p>
       <div class="hero-actions">
         <a class="btn btn-primary" id="heroPriceCta" href="#pricing">View Plans (Starts at ₹2,999/mo) →</a>
@@ -508,7 +576,7 @@
         <a class="btn btn-outline" href="#workflow-graph">Explore Feature Arrow Graph ↓</a>
       </div>
       <div class="hero-stats">
-        <div class="hstat"><b>6 Tabs</b><span>Unified Workspace</span></div>
+        <div class="hstat"><b>7 Tabs</b><span>Unified Workspace</span></div>
         <div class="hstat"><b>50+</b><span>Research Tools</span></div>
         <div class="hstat"><b>12+ APIs</b><span>Live Verification</span></div>
         <div class="hstat"><b>100%</b><span>Offline LatexPilot</span></div>
@@ -531,6 +599,7 @@
         <button class="win-tab" data-htab="suite">🔬 Suite</button>
         <button class="win-tab" data-htab="lab">🎓 Pro Lab</button>
         <button class="win-tab" data-htab="latexpilot">📐 LatexPilot</button>
+        <button class="win-tab" data-htab="plagiarismpilot">🛡️ PlagiarismPilot</button>
       </div>
       <div class="win-body" id="heroPreviewBody"></div>
     </div>
@@ -542,92 +611,124 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Interactive System Blueprint</span>
-      <h2>How All 6 ResearchPilot Tabs Connect — Follow the Arrows</h2>
-      <p>Click any workspace node below to inspect every tool inside it, see exactly <strong>what you achieve with it</strong>, and what goes wrong <strong>without it</strong>.</p>
+      <h2>How All 7 ResearchPilot Tabs Connect — Follow the Jumping Arrows</h2>
+      <p>Click any workspace node below — watch the animated jumping arrow land straight into its complete feature list, showing <strong>what you achieve with it</strong> and what goes wrong <strong>without it</strong>.</p>
     </div>
 
-    <div class="graph-shell">
-      <div class="graph-hint">👇 Click any of the 6 orange-connected workspace nodes below to explore all features &amp; outcomes</div>
+    <div class="graph-shell" id="graphShell">
+      <div class="graph-hint">👇 Click any of the 7 connected workspace tabs below to launch its jumping feature arrow!</div>
 
       <div class="flow-diagram">
-        <div class="flow-svg-wrap">
-          <!-- Row 1: Start -> Tab 1 -> Tab 2 -> Tab 3 -->
-          <div class="flow-row">
+        <div class="flow-svg-wrap" style="min-width:1080px">
+          <!-- Row 1: Start -> Tab 1 -> Tab 2 -> Tab 3 -> Tab 4 -->
+          <div class="flow-row" style="grid-template-columns:125px 40px 1fr 40px 1fr 40px 1fr 40px 1fr">
             <div class="node-end">
               <span>📝</span>
-              Your Draft<br><small style="opacity:.75">.pdf / .docx / .tex</small>
+              Your Draft<br><small style="opacity:.75">.pdf/.docx/.tex</small>
             </div>
             <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><defs><marker id="ah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker></defs><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+              <svg width="40" height="28" viewBox="0 0 40 28"><defs><marker id="ah1" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker></defs><path d="M2,14 L34,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
             </div>
             <div class="tab-node active" data-node="pdf">
               <span class="tnum">TAB 1</span>
               <h4>📑 PDF / Word → Refs</h4>
-              <p>Extract &amp; verify every reference across 12+ APIs + in-text Context Viewer.</p>
-              <div class="fcount">✔ 9 Core Verification Tools →</div>
+              <p>Extract &amp; verify all refs across 12+ APIs + Context Viewer.</p>
+              <div class="fcount">✔ 8 Tools →</div>
             </div>
             <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+              <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2,14 L34,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
             </div>
             <div class="tab-node" data-node="bibtex">
               <span class="tnum">TAB 2</span>
               <h4>📄 BibTeX (.bib)</h4>
-              <p>Clean .bib files, catch broken \cite{} keys &amp; export Zotero/Mendeley .ris.</p>
-              <div class="fcount">✔ 5 Citation Sync Tools →</div>
+              <p>Clean .bib files &amp; catch broken \cite{} keys.</p>
+              <div class="fcount">✔ 5 Tools →</div>
             </div>
             <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+              <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2,14 L34,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
             </div>
             <div class="tab-node" data-node="batch">
               <span class="tnum">TAB 3</span>
               <h4>📂 Batch Audit</h4>
-              <p>Audit entire folders of papers &amp; theses in one automated run.</p>
-              <div class="fcount">✔ 4 Bulk Lab Tools →</div>
+              <p>Audit whole folders of papers in 1 run.</p>
+              <div class="fcount">✔ 4 Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="40" height="28" viewBox="0 0 40 28"><path d="M2,14 L34,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="suite">
+              <span class="tnum">TAB 4</span>
+              <h4>🔬 Manuscript Suite</h4>
+              <p>9-in-1 audit, Cover Letters &amp; Rebuttals.</p>
+              <div class="fcount">✔ 7 Tools →</div>
             </div>
           </div>
 
           <!-- Curved Connector Arrow Row 1 -> Row 2 -->
-          <div class="arrow-turn">
-            <svg width="760" height="46" viewBox="0 0 760 46">
+          <div class="arrow-turn" style="padding-right:70px;height:40px">
+            <svg width="920" height="40" viewBox="0 0 920 40">
               <defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#ea580c"/></marker></defs>
-              <path d="M710,2 C710,26 120,16 120,40" stroke="#ea580c" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#ah2)"/>
+              <path d="M870,2 C870,22 120,14 120,34" stroke="#ea580c" stroke-width="3" stroke-dasharray="7 5" fill="none" marker-end="url(#ah2)"/>
             </svg>
           </div>
 
-          <!-- Row 2: Tab 4 -> Tab 5 -> Tab 6 -> Accepted -->
-          <div class="flow-row-2">
-            <div class="tab-node" data-node="suite">
-              <span class="tnum">TAB 4</span>
-              <h4>🔬 Manuscript Suite</h4>
-              <p>9-in-1 desk-rejection audit, Cover Letters, Rebuttals &amp; Plagiarism Check.</p>
-              <div class="fcount">✔ 10 Publishing Tools →</div>
-            </div>
-            <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
-            </div>
+          <!-- Row 2: Tab 5 -> Tab 6 -> Tab 7 -> Submission Ready -->
+          <div class="flow-row-2" style="grid-template-columns:1fr 44px 1fr 44px 1fr 44px 145px;margin-top:4px">
             <div class="tab-node" data-node="lab">
               <span class="tnum">TAB 5</span>
               <h4>🎓 Thesis &amp; Pro Lab</h4>
-              <p>300 DPI check, Table/Figure extractor, Track-Changes Diff, Graph &amp; CRediT.</p>
-              <div class="fcount">✔ 12 Compliance &amp; AI Tools →</div>
+              <p>300 DPI check, Table/Figure extractor, Track-Changes Diff &amp; CRediT.</p>
+              <div class="fcount">✔ 8 Compliance &amp; AI Tools →</div>
             </div>
             <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+              <svg width="44" height="28" viewBox="0 0 44 28"><path d="M2,14 L38,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
             </div>
             <div class="tab-node" data-node="latexpilot">
               <span class="tnum">TAB 6</span>
               <h4>📐 LatexPilot</h4>
-              <p>3-pane Offline LaTeX IDE, AI Error Fixer, Template Switcher &amp; Similarity Studio.</p>
-              <div class="fcount">✔ 12 Offline LaTeX Tools →</div>
+              <p>3-pane Offline LaTeX IDE, AI Fixer, Journal Switcher &amp; Doctor.</p>
+              <div class="fcount">✔ 8 Offline LaTeX Tools →</div>
             </div>
             <div class="arrow-h">
-              <svg width="56" height="28" viewBox="0 0 56 28"><path d="M4,14 L48,14" stroke="#059669" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+              <svg width="44" height="28" viewBox="0 0 44 28"><path d="M2,14 L38,14" stroke="#ea580c" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
+            </div>
+            <div class="tab-node" data-node="plagiarismpilot">
+              <span class="tnum" style="background:#dc2626">TAB 7 • NEW</span>
+              <h4>🛡️ PlagiarismPilot</h4>
+              <p>Dedicated Plagiarism Checker, Forensics &amp; Official Certificates.</p>
+              <div class="fcount">✔ 7 Similarity &amp; Integrity Tools →</div>
+            </div>
+            <div class="arrow-h">
+              <svg width="44" height="28" viewBox="0 0 44 28"><path d="M2,14 L38,14" stroke="#059669" stroke-width="3" fill="none" marker-end="url(#ah1)"/></svg>
             </div>
             <div class="node-end goal">
               <span>🏆</span>
               Submission Ready<br><small style="opacity:.88">Zero Desk Rejects</small>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- DYNAMIC JUMPING ARROW LANDING DIRECTLY FROM CLICKED TAB TO ITS FEATURES! -->
+      <div class="landing-arrow-stage" id="landingArrowStage">
+        <svg id="landingArrowSvg" preserveAspectRatio="none">
+          <defs>
+            <linearGradient id="jumpGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f97316"/>
+              <stop offset="50%" stop-color="#ea580c"/>
+              <stop offset="100%" stop-color="#059669"/>
+            </linearGradient>
+            <marker id="jumpHead" markerWidth="11" markerHeight="11" refX="8" refY="5.5" orient="auto">
+              <path d="M0,1 L10,5.5 L0,10 L2.5,5.5 Z" fill="#059669"/>
+            </marker>
+          </defs>
+          <path id="landingPathGlow" class="landing-path-glow" d=""/>
+          <path id="landingPathMain" class="landing-path-main" d="" marker-end="url(#jumpHead)"/>
+          <circle id="landingOriginDot" cx="120" cy="6" r="6" fill="#ea580c" stroke="#ffffff" stroke-width="2.5"/>
+        </svg>
+        <div class="arrow-jump-pill" id="arrowFeatureBadge">
+          <span id="badgeTabTitle">📑 PDF / Word → Refs</span>
+          <span class="cnt-dot" id="badgeFeatCount">8 Features ↓</span>
         </div>
       </div>
 
@@ -642,8 +743,8 @@
   <div class="container">
     <div class="sec-head">
       <span class="sec-kicker">Every Tab • Every Feature</span>
-      <h2>Complete Breakdown of All 6 Workspaces in ResearchPilot</h2>
-      <p>Nothing hidden. Inspect every single tool available under each tab — and remember, you can activate all 6 tabs or request custom tab-wise access.</p>
+      <h2>Complete Breakdown of All 7 Workspaces in ResearchPilot</h2>
+      <p>Nothing hidden. Inspect every single tool available under each tab — activate all 7 tabs or request custom tab-wise access.</p>
     </div>
     <div class="tabs-directory" id="tabsDirectory"></div>
   </div>
@@ -1064,25 +1165,95 @@ const TABS_DATA = {
       { name: "Ctrl+S Instant Local Compile", desc: "Compiles locally via MiKTeX or auto-installed Portable Tectonic — zero cloud timeouts!" },
       { name: "Click-in-PDF Yellow Line Sync", desc: "Click any sentence inside the rendered PDF to jump & highlight the exact .tex line in yellow." },
       { name: "AI LaTeX Error Auto-Fixer", desc: "Diagnoses compiler errors and repairs broken LaTeX with 1-click Apply & Re-Compile." },
-      { name: "1-Click Journal Template Switcher", desc: "Reformats manuscripts cleanly between single & 2-column layouts while keeping 100% of .bib refs." },
+      { name: "1-Click Journal Template Switcher (Add-On)", desc: "Reformats manuscripts cleanly between single & 2-column layouts while keeping 100% of .bib refs." },
+      { name: "LaTeX Error & Brace Doctor (Add-On)", desc: "Diagnoses broken braces, missing packages & compile logs with 1-click auto-repair." },
       { name: "Zero-Overlap PDF Layout Auditor", desc: "Scans compiled PDFs for margin overflows, table collisions, and figure/text overlaps." },
-      { name: "Plagiarism & Document Forensics", desc: "Checks full similarity index, hidden text/homoglyphs, uncited claims & exports Certificates." },
       { name: "latexdiff, Excel→Booktabs & Zip-to-Gmail", desc: "Pure-Python visual diff, auto-bold LaTeX tables, LaTeX↔Word & 1-click Zip attach to Gmail." }
     ],
     achieved: [
       "Unlimited local LaTeX compile time — never hit cloud editor timeout walls again",
       "Switch rejected papers to a new journal template in 60 seconds with 0 overlaps",
-      "Edit, fix errors, check plagiarism, and email submission .zip from one screen"
+      "Edit, fix errors, audit layout, and email submission .zip from one screen"
     ],
     without: [
       "Cloud LaTeX compile timeouts forcing expensive USD upgrades right before deadlines",
       "Days wasted fixing broken 2-column tables, overflowing equations, and compile errors",
-      "Juggling 6 separate disconnected tools for LaTeX, Word, diffing, and plagiarism checks"
+      "Juggling 6 separate disconnected tools for LaTeX, Word, diffing, and layout fixes"
+    ]
+  },
+  plagiarismpilot: {
+    id: "plagiarismpilot", num: "TAB 7", icon: "🛡️", title: "PlagiarismPilot",
+    tagline: "Dedicated Plagiarism Checker, Source Category Breakdown, Document Forensics & Official Certificates",
+    kpis: [["3-Pillar", "Source Split"], ["Forensics", "Evasion Flags"], ["PDF/Word", "Certificate"]],
+    previewRows: [
+      ["Full Manuscript Similarity & Source Breakdown", "Completed", "ok"],
+      ["Document Integrity (Hidden Text / Homoglyphs / AI)", "0 Flags Clean", "ok"],
+      ["Official Plagiarism & Reference Integrity Certificate", "PDF / DOCX / HTML", "ok"]
+    ],
+    features: [
+      { name: "Full-Manuscript Similarity Scanner", desc: "Computes overall similarity index & originality score across indexed web & scholarly sources." },
+      { name: "3-Pillar Source Breakdown", desc: "Breaks down Internet/Web %, Academic Publications %, and Preprints & Self-Duplication %." },
+      { name: "Configurable Exclusion Filters", desc: "Exclude bibliography, quoted text, small matches (<1%), or primary source in 1 click." },
+      { name: "Document Forensics & Integrity Flags", desc: "Detects hidden white-on-white text, micro-fonts, homoglyphs, zero-width chars & stylometrics." },
+      { name: "Internal Self-Duplication & Uncited Claims", desc: "Flags repeated paragraphs inside your own manuscript and long uncited factual blocks." },
+      { name: "Complete Reference Integrity Audit", desc: "Simultaneously verifies every cited reference (Verified, Not Verified, Mismatch, Retracted, Uncited)." },
+      { name: "Official Printable Certificates", desc: "Exports formal SHA-256 stamped Plagiarism & Reference Integrity reports in PDF, Word (.docx) & HTML." }
+    ],
+    achieved: [
+      "Know your exact similarity score, matched sources & reference integrity before submitting",
+      "Catch accidental self-duplication, uncited claims & hidden text issues in one dedicated tab",
+      "Generate formal PDF, Word & HTML certificates ready for supervisors & thesis committees"
+    ],
+    without: [
+      "Surprise high-similarity rejections after waiting weeks for editorial screening",
+      "No combined view linking text similarity with retracted, unverified, or uncited references",
+      "Expensive per-paper web checks that upload your confidential draft to external servers"
     ]
   }
 };
 
-const TAB_ORDER = ["pdf", "bibtex", "batch", "suite", "lab", "latexpilot"];
+const TAB_ORDER = ["pdf", "bibtex", "batch", "suite", "lab", "latexpilot", "plagiarismpilot"];
+let activeGraphTab = "pdf";
+
+function updateLandingArrow(tabId) {
+  const stage = document.getElementById("landingArrowStage");
+  const svg = document.getElementById("landingArrowSvg");
+  const pGlow = document.getElementById("landingPathGlow");
+  const pMain = document.getElementById("landingPathMain");
+  const oDot = document.getElementById("landingOriginDot");
+  const badge = document.getElementById("arrowFeatureBadge");
+  const bTitle = document.getElementById("badgeTabTitle");
+  const bCnt = document.getElementById("badgeFeatCount");
+  const node = document.querySelector(`.tab-node[data-node="${tabId}"]`);
+  const t = TABS_DATA[tabId];
+  if (!stage || !svg || !node || !t) return;
+
+  const stRect = stage.getBoundingClientRect();
+  const ndRect = node.getBoundingClientRect();
+  const W = Math.max(320, stRect.width);
+  const H = 112;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+
+  // Start directly below the clicked tab node, curve smoothly & land straight into the Features Inspector!
+  const x1 = Math.max(36, Math.min(W - 36, (ndRect.left + ndRect.width / 2) - stRect.left));
+  const y1 = 6;
+  const x2 = Math.max(120, Math.min(W - 120, W * 0.34));
+  const y2 = H - 10;
+  const c1y = H * 0.52;
+  const c2y = H * 0.48;
+  const d = `M ${x1.toFixed(1)},${y1} C ${x1.toFixed(1)},${c1y.toFixed(1)} ${x2.toFixed(1)},${c2y.toFixed(1)} ${x2.toFixed(1)},${y2}`;
+
+  pGlow.setAttribute("d", d);
+  pMain.setAttribute("d", d);
+  oDot.setAttribute("cx", x1.toFixed(1));
+  oDot.setAttribute("cy", String(y1));
+
+  // Position jumping feature-count pill right at the midpoint of the curve!
+  const midX = (x1 + x2) / 2;
+  badge.style.left = `${Math.max(130, Math.min(W - 130, midX))}px`;
+  bTitle.textContent = `${t.icon} ${t.title}`;
+  bCnt.textContent = `✨ ${t.features.length} Features ↓`;
+}
 
 function renderHeroPreview(tabId) {
   const t = TABS_DATA[tabId];
@@ -1101,13 +1272,14 @@ function renderHeroPreview(tabId) {
 }
 
 function renderGraphInspector(tabId) {
+  activeGraphTab = tabId;
   const t = TABS_DATA[tabId];
   const el = document.getElementById("graphInspector");
   el.innerHTML = `
     <div class="insp-left">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:6px">
-        <h3>${t.icon} ${t.num}: ${t.title}</h3>
-        <span style="font-size:12px;font-weight:800;color:#ea580c;background:#ffedd5;padding:4px 10px;border-radius:99px">${t.features.length} Built-In Tools</span>
+        <h3>${t.icon} ${t.num}: ${t.title} — All ${t.features.length} Features</h3>
+        <span style="font-size:12px;font-weight:800;color:#ffffff;background:#059669;padding:4px 11px;border-radius:99px">✔ ${t.features.length} Features Loaded</span>
       </div>
       <div class="tagline">${t.tagline}</div>
       <div class="insp-feats">
@@ -1127,7 +1299,9 @@ function renderGraphInspector(tabId) {
     </div>
   `;
   document.querySelectorAll(".tab-node").forEach(n => n.classList.toggle("active", n.dataset.node === tabId));
+  requestAnimationFrame(() => updateLandingArrow(tabId));
 }
+window.addEventListener("resize", () => updateLandingArrow(activeGraphTab));
 
 function renderDirectory() {
   const el = document.getElementById("tabsDirectory");
@@ -1198,7 +1372,7 @@ document.querySelectorAll(".tab-node").forEach(node => {
 });
 
 const FALLBACK_PLANS_CONFIG = /*__PLANS_JSON_START__*/{
-  "updated_at": "2026-12-13 18:56",
+  "updated_at": "2026-12-13 18:58",
   "plans": [
     {
       "name": "1-Day Trial Pass",
@@ -1324,7 +1498,7 @@ function renderPricingPlans(cfg) {
 
   const tabNameMap = {
     pdf: "PDF / Word → Refs", bibtex: "BibTeX (.bib)", batch: "Batch Audit",
-    suite: "Manuscript Suite", lab: "Thesis & Pro Lab", latexpilot: "LatexPilot IDE"
+    suite: "Manuscript Suite", lab: "Thesis & Pro Lab", latexpilot: "LatexPilot IDE", plagiarismpilot: "PlagiarismPilot"
   };
 
   grid.innerHTML = plans.map(p => {
@@ -1332,9 +1506,9 @@ function renderPricingPlans(cfg) {
     const pPrice = Number(p.price || 0).toLocaleString("en-IN");
     const pDur = String(p.duration_label || (Number(p.days || 30) === 1 ? "/ 1 day" : `/ ${p.days || 30} days`));
     const tabsArr = Array.isArray(p.tabs) && p.tabs.length ? p.tabs : TAB_ORDER;
-    const tabBullet = tabsArr.length >= 6
-      ? "All 6 Workspaces & 50+ Tools Unlocked"
-      : `Unlocked Tabs (${tabsArr.length}/6): ${tabsArr.map(t => tabNameMap[t] || t).join(", ")}`;
+    const tabBullet = tabsArr.length >= 7
+      ? "All 7 Workspaces & 50+ Tools Unlocked"
+      : `Unlocked Tabs (${tabsArr.length}/7): ${tabsArr.map(t => tabNameMap[t] || t).join(", ")}`;
     const bullets = [tabBullet, ...(Array.isArray(p.highlights) ? p.highlights : [])];
     const waText = encodeURIComponent(`Hi Capflux Admin! I want to activate the ResearchPilot "${pName}" plan (₹${pPrice} ${pDur}).`);
     const mailSub = encodeURIComponent(`ResearchPilot — ${pName} (₹${pPrice})`);

@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-13 21:39",
+  "updated_at": "2026-12-13 21:43",
   "plans": [
     {
       "name": "1 Month Pro+",
       "subtitle": "Complete suite for active paper submission",
       "days": 30,
       "duration_label": "/ month",
-      "price": 3005,
+      "price": 3009,
       "savings": "Full Suite • Starts at ₹2,999 / Month",
       "featured": true,
-      "badge": "Highlight as Featured Card",
+      "badge": "Best Value for Money",
       "tabs": [
         "pdf",
         "bibtex",
@@ -56,8 +56,8 @@
       "duration_label": "/ 3 months",
       "price": 7999,
       "savings": "Save ₹998 (₹2,666/mo effective)",
-      "featured": true,
-      "badge": "⭐ BEST VALUE • MOST POPULAR",
+      "featured": false,
+      "badge": "",
       "tabs": [
         "pdf",
         "bibtex",

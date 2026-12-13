@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-13 18:44",
+  "updated_at": "2026-12-13 18:55",
   "plans": [
     {
       "name": "1-Day Trial Pass",
       "subtitle": "Test all features on your own paper",
       "days": 1,
       "duration_label": "/ 1 day",
-      "price": 99,
+      "price": 9,
       "savings": "1-Day Full Evaluation Key",
       "featured": false,
       "badge": "",

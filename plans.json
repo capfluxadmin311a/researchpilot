@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-13 19:17",
+  "updated_at": "2026-12-13 21:23",
   "plans": [
     {
-      "name": "1 Month Pro",
+      "name": "1 Month Pro+",
       "subtitle": "Complete suite for active paper submission",
       "days": 30,
       "duration_label": "/ month",
-      "price": 2999,
+      "price": 3001,
       "savings": "Full Suite • Starts at ₹2,999 / Month",
       "featured": false,
       "badge": "",

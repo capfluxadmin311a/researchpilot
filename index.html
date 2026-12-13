@@ -1372,7 +1372,7 @@ document.querySelectorAll(".tab-node").forEach(node => {
 });
 
 const FALLBACK_PLANS_CONFIG = /*__PLANS_JSON_START__*/{
-  "updated_at": "2026-12-13 18:58",
+  "updated_at": "2026-12-13 19:01",
   "plans": [
     {
       "name": "1-Day Trial Pass",
@@ -1469,7 +1469,33 @@ const FALLBACK_PLANS_CONFIG = /*__PLANS_JSON_START__*/{
         "VIP Priority WhatsApp & Gmail Support"
       ]
     }
-  ]
+  ],
+  "addons": {
+    "lp_journal_switch": {
+      "name": "Journal Switch Pro",
+      "price": 499,
+      "duration": "/ Month"
+    },
+    "lp_doctor": {
+      "name": "LaTeX Error Doctor",
+      "price": 299,
+      "duration": "/ Month"
+    },
+    "ai_packs": [
+      {
+        "name": "AI Pro Pack",
+        "quota": 60,
+        "price": 700,
+        "duration": "/ Month"
+      },
+      {
+        "name": "AI Ultra Pack",
+        "quota": 100,
+        "price": 1000,
+        "duration": "/ Month"
+      }
+    ]
+  }
 }/*__PLANS_JSON_END__*/;
 
 function _escHtml(s) {

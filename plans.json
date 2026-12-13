@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 19:13",
+  "updated_at": "2026-12-13 19:17",
   "plans": [
     {
       "name": "1 Month Pro",
@@ -115,6 +115,25 @@
         "Instant Ed25519 Hardware-Locked Key",
         "All 6 Workspaces Active for 24 Hours",
         "1 Trial Evaluation per PC"
+      ]
+    },
+    {
+      "name": "1 Month Manuscript Suite Pro",
+      "subtitle": "Complete suite for active paper submission",
+      "days": 30,
+      "duration_label": "/ month",
+      "price": 999,
+      "savings": "Full Suite • Starts at ₹2,999 / Month",
+      "featured": false,
+      "badge": "",
+      "tabs": [
+        "suite"
+      ],
+      "highlights": [
+        "Unlimited Reference Verifications (12+ APIs)",
+        "Plagiarism & Integrity Certificates (PDF/Word)",
+        "15 AI LaTeX Error Fixes / Day Included",
+        "Priority Support via WhatsApp & Gmail"
       ]
     }
   ],

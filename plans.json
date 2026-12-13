@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-13 21:35",
+  "updated_at": "2026-12-13 21:39",
   "plans": [
     {
       "name": "1 Month Pro+",
@@ -8,8 +8,8 @@
       "duration_label": "/ month",
       "price": 3005,
       "savings": "Full Suite • Starts at ₹2,999 / Month",
-      "featured": false,
-      "badge": "",
+      "featured": true,
+      "badge": "Highlight as Featured Card",
       "tabs": [
         "pdf",
         "bibtex",

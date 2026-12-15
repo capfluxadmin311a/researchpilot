@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-14 22:24",
+  "updated_at": "2026-12-15 23:14",
   "plans": [
     {
       "name": "1 Month Pro+",
@@ -171,9 +171,9 @@
     "pdf_oa_pdf": 1699,
     "pdf_lit_matrix": 999,
     "pdf_exports": 199,
-    "bib_verify": 1,
-    "bib_tex_check": 1,
-    "bib_merge": 1,
+    "bib_verify": 499,
+    "bib_tex_check": 99,
+    "bib_merge": 99,
     "batch_folder": 4999,
     "batch_excel": 199,
     "suite_audit9": 899,
@@ -269,7 +269,7 @@
       "tab": "bibtex",
       "name": "Online .bib Verification & *_fresh.bib Auto-Repair",
       "desc": "Verifies every .bib entry online and outputs repaired *_fresh.bib preserving citation keys.",
-      "price": 1,
+      "price": 499,
       "requires": []
     },
     {
@@ -277,7 +277,7 @@
       "tab": "bibtex",
       "name": "Live LaTeX .tex \\cite{} Cross-Check & Orphan Finder",
       "desc": "Detects broken [?] citation keys and unused .bib entries across your LaTeX source.",
-      "price": 1,
+      "price": 99,
       "requires": [
         "bib_verify"
       ]
@@ -287,7 +287,7 @@
       "tab": "bibtex",
       "name": "Multi-.bib Merger, Deduplicator & Clean Export",
       "desc": "Merges multiple chapter .bib files and strips duplicate entries cleanly.",
-      "price": 1,
+      "price": 99,
       "requires": []
     },
     {

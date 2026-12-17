@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 13:55",
+  "updated_at": "2026-12-17 11:35",
   "plans": [
     {
       "name": "1 Month Pro+",
@@ -179,6 +179,7 @@
         "suite_diff",
         "suite_rebuttal",
         "suite_self_plag",
+        "suite_ref_gen",
         "lab_dpi",
         "lab_scrubber",
         "lab_nomenclature",
@@ -198,20 +199,23 @@
         "lab_graph",
         "lab_journal_qual",
         "lab_credit",
+        "lab_thesis_compliance",
+        "lab_ref_gen",
         "lp_ide",
         "lp_journal_switch",
         "lp_doctor",
         "lp_plagiarism",
         "lp_ai_fix",
         "lp_tools",
+        "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
         "plag_cert"
       ],
-      "monthly_sum": 12750,
-      "actual_price": 38250,
+      "monthly_sum": 13896,
+      "actual_price": 41688,
       "discount_pct": 25,
-      "offered_price": 28688
+      "offered_price": 31266
     },
     {
       "id": "bundle_6m",
@@ -254,6 +258,7 @@
         "suite_diff",
         "suite_rebuttal",
         "suite_self_plag",
+        "suite_ref_gen",
         "lab_dpi",
         "lab_scrubber",
         "lab_nomenclature",
@@ -273,20 +278,23 @@
         "lab_graph",
         "lab_journal_qual",
         "lab_credit",
+        "lab_thesis_compliance",
+        "lab_ref_gen",
         "lp_ide",
         "lp_journal_switch",
         "lp_doctor",
         "lp_plagiarism",
         "lp_ai_fix",
         "lp_tools",
+        "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
         "plag_cert"
       ],
-      "monthly_sum": 12750,
-      "actual_price": 76500,
+      "monthly_sum": 13896,
+      "actual_price": 83376,
       "discount_pct": 35,
-      "offered_price": 49725
+      "offered_price": 54194
     },
     {
       "id": "bundle_12m",
@@ -329,6 +337,7 @@
         "suite_diff",
         "suite_rebuttal",
         "suite_self_plag",
+        "suite_ref_gen",
         "lab_dpi",
         "lab_scrubber",
         "lab_nomenclature",
@@ -348,20 +357,23 @@
         "lab_graph",
         "lab_journal_qual",
         "lab_credit",
+        "lab_thesis_compliance",
+        "lab_ref_gen",
         "lp_ide",
         "lp_journal_switch",
         "lp_doctor",
         "lp_plagiarism",
         "lp_ai_fix",
         "lp_tools",
+        "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
         "plag_cert"
       ],
-      "monthly_sum": 12750,
-      "actual_price": 153000,
+      "monthly_sum": 13896,
+      "actual_price": 166752,
       "discount_pct": 45,
-      "offered_price": 84150
+      "offered_price": 91714
     }
   ],
   "addons": {
@@ -398,10 +410,10 @@
     "pdf_oa_pdf": 99,
     "pdf_lit_matrix": 199,
     "pdf_exports": 99,
-    "bib_verify": 499,
-    "bib_tex_check": 99,
-    "bib_preflight": 199,
-    "bib_merge": 99,
+    "bib_verify": 1,
+    "bib_tex_check": 1,
+    "bib_preflight": 1,
+    "bib_merge": 1,
     "batch_folder": 2999,
     "batch_excel": 199,
     "suite_audit9": 899,
@@ -413,6 +425,7 @@
     "suite_diff": 199,
     "suite_rebuttal": 399,
     "suite_self_plag": 199,
+    "suite_ref_gen": 249,
     "lab_dpi": 199,
     "lab_scrubber": 149,
     "lab_nomenclature": 149,
@@ -432,12 +445,15 @@
     "lab_graph": 199,
     "lab_journal_qual": 199,
     "lab_credit": 149,
+    "lab_thesis_compliance": 399,
+    "lab_ref_gen": 249,
     "lp_ide": 1999,
     "lp_journal_switch": 699,
     "lp_doctor": 499,
     "lp_plagiarism": 399,
     "lp_ai_fix": 599,
     "lp_tools": 400,
+    "lp_ref_gen": 249,
     "plag_scan": 299,
     "plag_forensics": 199,
     "plag_cert": 99
@@ -516,7 +532,7 @@
       "tab": "bibtex",
       "name": "Online .bib Verification & *_fresh.bib Auto-Repair",
       "desc": "Verifies every .bib entry online and outputs repaired *_fresh.bib preserving citation keys.",
-      "price": 499,
+      "price": 1,
       "requires": []
     },
     {
@@ -524,7 +540,7 @@
       "tab": "bibtex",
       "name": "Live LaTeX .tex \\cite{} Cross-Check & Orphan Finder",
       "desc": "Detects broken [?] citation keys and unused .bib entries across your LaTeX source.",
-      "price": 99,
+      "price": 1,
       "requires": [
         "bib_verify"
       ]
@@ -534,7 +550,7 @@
       "tab": "bibtex",
       "name": "LaTeX Pre-Flight & Citation Check",
       "desc": "Full pre-submission LaTeX .tex + .bib package pre-flight check for broken citations, missing keys & syntax.",
-      "price": 199,
+      "price": 1,
       "requires": [
         "bib_verify"
       ]
@@ -544,7 +560,7 @@
       "tab": "bibtex",
       "name": "Multi-.bib Merger, Deduplicator & Clean Export",
       "desc": "Merges multiple chapter .bib files and strips duplicate entries cleanly.",
-      "price": 99,
+      "price": 1,
       "requires": []
     },
     {
@@ -642,6 +658,14 @@
       ]
     },
     {
+      "id": "suite_ref_gen",
+      "tab": "suite",
+      "name": "Authentic Online Reference Generator (DOI-Verified .bib)",
+      "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (with From Year & max 5 refs), live-verifies working DOIs & downloads clean .bib across Suite, Thesis & LatexPilot.",
+      "price": 249,
+      "requires": []
+    },
+    {
       "id": "lab_dpi",
       "tab": "lab",
       "name": "1. 300 DPI Figure Print-Quality Checker",
@@ -676,8 +700,8 @@
     {
       "id": "lab_compliance",
       "tab": "lab",
-      "name": "5. 6 Target Publisher Compliance Presets",
-      "desc": "1-click compliance check against IEEE, Elsevier, Springer LNCS, Nature, MDPI & APA 7th rules.",
+      "name": "5. 22 Major Publisher Compliance Presets",
+      "desc": "1-click policy check against 22 major publishers (IEEE, Elsevier, Springer, Nature, ACM, MDPI, Wiley, T&F, SAGE, OUP, CUP, PLOS, Frontiers, BMJ, JAMA, CVPR, NeurIPS, APA, Emerald…).",
       "price": 199,
       "requires": []
     },
@@ -807,6 +831,22 @@
       "requires": []
     },
     {
+      "id": "lab_thesis_compliance",
+      "tab": "lab",
+      "name": "20. Check My Thesis as per Compliance (66-Point PDF Audit)",
+      "desc": "Audits entire thesis across 66 checks (structure, online ref verification, 300 DPI figs, tables, overcited/uncited claims) with exact Page & Line # PDF report.",
+      "price": 399,
+      "requires": []
+    },
+    {
+      "id": "lab_ref_gen",
+      "tab": "lab",
+      "name": "21. Authentic Online Reference Generator (DOI-Verified .bib)",
+      "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (From Year & max 5 refs), live-verifies working DOIs & downloads .bib.",
+      "price": 249,
+      "requires": []
+    },
+    {
       "id": "lp_ide",
       "tab": "latexpilot",
       "name": "3-Pane Offline LaTeX IDE + Ctrl+S Compile + PDF Sync",
@@ -860,6 +900,16 @@
       "name": "Excel→Booktabs, latexdiff, LaTeX↔Word & Zip-to-Gmail",
       "desc": "Auto-bold booktabs tables, pure-Python visual diff, Word conversion & Zip emailer.",
       "price": 400,
+      "requires": [
+        "lp_ide"
+      ]
+    },
+    {
+      "id": "lp_ref_gen",
+      "tab": "latexpilot",
+      "name": "Authentic Online Reference Generator (DOI-Verified .bib)",
+      "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (From Year & max 5 refs), live-verifies working DOIs & appends directly to references.bib.",
+      "price": 249,
       "requires": [
         "lp_ide"
       ]

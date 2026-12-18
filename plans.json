@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 11:35",
+  "updated_at": "2026-12-18 23:30",
   "plans": [
     {
       "name": "1 Month Pro+",
@@ -154,7 +154,9 @@
         "suite",
         "lab",
         "latexpilot",
-        "plagiarismpilot"
+        "plagiarismpilot",
+        "research_studio",
+        "peer_review"
       ],
       "subfeatures": [
         "pdf_extract",
@@ -164,6 +166,8 @@
         "pdf_oa_pdf",
         "pdf_lit_matrix",
         "pdf_exports",
+        "pdf_claim_check",
+        "pdf_style_conv",
         "bib_verify",
         "bib_tex_check",
         "bib_preflight",
@@ -210,12 +214,15 @@
         "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
-        "plag_cert"
+        "plag_cert",
+        "rs_related_work",
+        "rs_viva_qa",
+        "pr_auto_review"
       ],
-      "monthly_sum": 13896,
-      "actual_price": 41688,
+      "monthly_sum": 15541,
+      "actual_price": 46623,
       "discount_pct": 25,
-      "offered_price": 31266
+      "offered_price": 34967
     },
     {
       "id": "bundle_6m",
@@ -233,7 +240,9 @@
         "suite",
         "lab",
         "latexpilot",
-        "plagiarismpilot"
+        "plagiarismpilot",
+        "research_studio",
+        "peer_review"
       ],
       "subfeatures": [
         "pdf_extract",
@@ -243,6 +252,8 @@
         "pdf_oa_pdf",
         "pdf_lit_matrix",
         "pdf_exports",
+        "pdf_claim_check",
+        "pdf_style_conv",
         "bib_verify",
         "bib_tex_check",
         "bib_preflight",
@@ -289,12 +300,15 @@
         "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
-        "plag_cert"
+        "plag_cert",
+        "rs_related_work",
+        "rs_viva_qa",
+        "pr_auto_review"
       ],
-      "monthly_sum": 13896,
-      "actual_price": 83376,
+      "monthly_sum": 15541,
+      "actual_price": 93246,
       "discount_pct": 35,
-      "offered_price": 54194
+      "offered_price": 60610
     },
     {
       "id": "bundle_12m",
@@ -312,7 +326,9 @@
         "suite",
         "lab",
         "latexpilot",
-        "plagiarismpilot"
+        "plagiarismpilot",
+        "research_studio",
+        "peer_review"
       ],
       "subfeatures": [
         "pdf_extract",
@@ -322,6 +338,8 @@
         "pdf_oa_pdf",
         "pdf_lit_matrix",
         "pdf_exports",
+        "pdf_claim_check",
+        "pdf_style_conv",
         "bib_verify",
         "bib_tex_check",
         "bib_preflight",
@@ -368,23 +386,26 @@
         "lp_ref_gen",
         "plag_scan",
         "plag_forensics",
-        "plag_cert"
+        "plag_cert",
+        "rs_related_work",
+        "rs_viva_qa",
+        "pr_auto_review"
       ],
-      "monthly_sum": 13896,
-      "actual_price": 166752,
+      "monthly_sum": 15541,
+      "actual_price": 186492,
       "discount_pct": 45,
-      "offered_price": 91714
+      "offered_price": 102571
     }
   ],
   "addons": {
     "lp_journal_switch": {
       "name": "Journal Switch Pro",
-      "price": 699,
+      "price": 49,
       "duration": "/ Month"
     },
     "lp_doctor": {
       "name": "LaTeX Error Doctor",
-      "price": 499,
+      "price": 49,
       "duration": "/ Month"
     },
     "ai_packs": [
@@ -403,60 +424,65 @@
     ]
   },
   "subfeature_prices": {
-    "pdf_extract": 1999,
-    "pdf_context": 199,
-    "pdf_visual": 99,
-    "pdf_preprint": 99,
-    "pdf_oa_pdf": 99,
-    "pdf_lit_matrix": 199,
-    "pdf_exports": 99,
-    "bib_verify": 1,
-    "bib_tex_check": 1,
-    "bib_preflight": 1,
-    "bib_merge": 1,
-    "batch_folder": 2999,
-    "batch_excel": 199,
-    "suite_audit9": 899,
-    "suite_target_journals": 199,
-    "suite_reviewers": 199,
-    "suite_missing_papers": 199,
-    "suite_orcid": 149,
-    "suite_cover": 199,
-    "suite_diff": 199,
-    "suite_rebuttal": 399,
-    "suite_self_plag": 199,
-    "suite_ref_gen": 249,
+    "pdf_extract": 199,
+    "pdf_context": 10,
+    "pdf_visual": 10,
+    "pdf_preprint": 10,
+    "pdf_oa_pdf": 10,
+    "pdf_lit_matrix": 10,
+    "pdf_exports": 10,
+    "pdf_claim_check": 99,
+    "pdf_style_conv": 99,
+    "bib_verify": 349,
+    "bib_tex_check": 10,
+    "bib_preflight": 10,
+    "bib_merge": 10,
+    "batch_folder": 599,
+    "batch_excel": 99,
+    "suite_audit9": 399,
+    "suite_target_journals": 9,
+    "suite_reviewers": 9,
+    "suite_missing_papers": 9,
+    "suite_orcid": 49,
+    "suite_cover": 9,
+    "suite_diff": 9,
+    "suite_rebuttal": 9,
+    "suite_self_plag": 99,
+    "suite_ref_gen": 149,
     "lab_dpi": 199,
-    "lab_scrubber": 149,
-    "lab_nomenclature": 149,
-    "lab_stat_sanity": 199,
-    "lab_compliance": 199,
-    "lab_table_ext": 249,
-    "lab_fig_ext": 249,
-    "lab_common_papers": 199,
-    "lab_paper_brief": 149,
-    "lab_citation_vel": 199,
-    "lab_thesis": 899,
-    "lab_enw_csl": 149,
-    "lab_deadlines": 99,
-    "lab_diff": 299,
-    "lab_ai_copilot": 249,
-    "lab_latex_conv": 349,
-    "lab_graph": 199,
-    "lab_journal_qual": 199,
-    "lab_credit": 149,
-    "lab_thesis_compliance": 399,
-    "lab_ref_gen": 249,
-    "lp_ide": 1999,
-    "lp_journal_switch": 699,
-    "lp_doctor": 499,
-    "lp_plagiarism": 399,
-    "lp_ai_fix": 599,
-    "lp_tools": 400,
-    "lp_ref_gen": 249,
-    "plag_scan": 299,
-    "plag_forensics": 199,
-    "plag_cert": 99
+    "lab_scrubber": 9,
+    "lab_nomenclature": 9,
+    "lab_stat_sanity": 9,
+    "lab_compliance": 9,
+    "lab_table_ext": 29,
+    "lab_fig_ext": 29,
+    "lab_common_papers": 9,
+    "lab_paper_brief": 29,
+    "lab_citation_vel": 9,
+    "lab_thesis": 49,
+    "lab_enw_csl": 8,
+    "lab_deadlines": 8,
+    "lab_diff": 49,
+    "lab_ai_copilot": 150,
+    "lab_latex_conv": 160,
+    "lab_graph": 9,
+    "lab_journal_qual": 9,
+    "lab_credit": 9,
+    "lab_thesis_compliance": 49,
+    "lab_ref_gen": 160,
+    "lp_ide": 99,
+    "lp_journal_switch": 49,
+    "lp_doctor": 49,
+    "lp_plagiarism": 99,
+    "lp_ai_fix": 49,
+    "lp_tools": 49,
+    "lp_ref_gen": 9,
+    "plag_scan": 199,
+    "plag_forensics": 49,
+    "plag_cert": 9,
+    "rs_related_work": 99,
+    "rs_viva_qa": 99,
+    "pr_auto_review": 149
   },
   "subfeature_catalog": [
     {
@@ -464,7 +490,7 @@
       "tab": "pdf",
       "name": "Universal Reference Extractor & 12+ API Verifier",
       "desc": "Extracts & verifies all references online across 12+ scholarly APIs with AI-risk & retraction flags.",
-      "price": 1999,
+      "price": 199,
       "requires": []
     },
     {
@@ -472,7 +498,7 @@
       "tab": "pdf",
       "name": "In-Text Citation Context Viewer & Copy Panel",
       "desc": "Click any reference to view & copy every exact sentence where it is cited in the paper.",
-      "price": 199,
+      "price": 10,
       "requires": [
         "pdf_extract"
       ]
@@ -482,7 +508,7 @@
       "tab": "pdf",
       "name": "Visual Summary Dashboard & Printable PDF Chart",
       "desc": "Graphical verification summary chart with 1-click Print & Save PDF Summary.",
-      "price": 99,
+      "price": 10,
       "requires": [
         "pdf_extract"
       ]
@@ -492,7 +518,7 @@
       "tab": "pdf",
       "name": "Preprint → Published Journal Upgrader",
       "desc": "Upgrades arXiv/bioRxiv preprints to their peer-reviewed published journal versions.",
-      "price": 99,
+      "price": 10,
       "requires": [
         "pdf_extract"
       ]
@@ -502,7 +528,7 @@
       "tab": "pdf",
       "name": "Open-Access Full-Text PDF Bulk Downloader",
       "desc": "Downloads legal open-access PDFs for cited papers in one folder.",
-      "price": 99,
+      "price": 10,
       "requires": [
         "pdf_extract"
       ]
@@ -512,7 +538,7 @@
       "tab": "pdf",
       "name": "Literature Matrix, Missing Papers & Citation Velocity",
       "desc": "Builds Literature Review Excel Matrix, finds missing foundational papers & velocity badges.",
-      "price": 199,
+      "price": 10,
       "requires": [
         "pdf_extract"
       ]
@@ -522,6 +548,26 @@
       "tab": "pdf",
       "name": "Multi-Format Exports (.bib, .ris, .enw, Word, HTML & Cert)",
       "desc": "Exports clean BibTeX, Zotero .ris, EndNote .enw, formatted Word refs & audit certificate.",
+      "price": 10,
+      "requires": [
+        "pdf_extract"
+      ]
+    },
+    {
+      "id": "pdf_claim_check",
+      "tab": "pdf",
+      "name": "Claim-vs-Citation Grounding Check (Live Abstract Audit)",
+      "desc": "Fetches each cited paper's live OpenAlex abstract and verifies whether it actually supports your in-text claim sentence.",
+      "price": 99,
+      "requires": [
+        "pdf_extract"
+      ]
+    },
+    {
+      "id": "pdf_style_conv",
+      "tab": "pdf",
+      "name": "1-Click Reference & In-Text Style Converter (IEEE/APA/Springer)",
+      "desc": "Converts extracted references & in-text citations cleanly between IEEE, APA 7th, Springer, Elsevier, Vancouver & Harvard.",
       "price": 99,
       "requires": [
         "pdf_extract"
@@ -532,7 +578,7 @@
       "tab": "bibtex",
       "name": "Online .bib Verification & *_fresh.bib Auto-Repair",
       "desc": "Verifies every .bib entry online and outputs repaired *_fresh.bib preserving citation keys.",
-      "price": 1,
+      "price": 349,
       "requires": []
     },
     {
@@ -540,7 +586,7 @@
       "tab": "bibtex",
       "name": "Live LaTeX .tex \\cite{} Cross-Check & Orphan Finder",
       "desc": "Detects broken [?] citation keys and unused .bib entries across your LaTeX source.",
-      "price": 1,
+      "price": 10,
       "requires": [
         "bib_verify"
       ]
@@ -550,7 +596,7 @@
       "tab": "bibtex",
       "name": "LaTeX Pre-Flight & Citation Check",
       "desc": "Full pre-submission LaTeX .tex + .bib package pre-flight check for broken citations, missing keys & syntax.",
-      "price": 1,
+      "price": 10,
       "requires": [
         "bib_verify"
       ]
@@ -560,7 +606,7 @@
       "tab": "bibtex",
       "name": "Multi-.bib Merger, Deduplicator & Clean Export",
       "desc": "Merges multiple chapter .bib files and strips duplicate entries cleanly.",
-      "price": 1,
+      "price": 10,
       "requires": []
     },
     {
@@ -568,7 +614,7 @@
       "tab": "batch",
       "name": "1-Click Multi-File Folder Batch Audit",
       "desc": "Audits entire folders of .pdf, .docx & .bib manuscripts sequentially in one click.",
-      "price": 2999,
+      "price": 599,
       "requires": []
     },
     {
@@ -576,7 +622,7 @@
       "tab": "batch",
       "name": "Executive Master Readiness Excel & 30-Day Cache",
       "desc": "Generates batch_audit_summary.xlsx comparing scores across all papers.",
-      "price": 199,
+      "price": 99,
       "requires": [
         "batch_folder"
       ]
@@ -586,7 +632,7 @@
       "tab": "suite",
       "name": "9-in-1 Desk-Rejection Audit (Double-Blind, Acronyms, URLs)",
       "desc": "Checks double-blind leaks, acronyms, Fig/Table cross-refs, live URLs & mandatory sections.",
-      "price": 899,
+      "price": 399,
       "requires": []
     },
     {
@@ -594,7 +640,7 @@
       "tab": "suite",
       "name": "Target Journal Recommender",
       "desc": "Recommends top-fit Scopus/SCI journals matched to your manuscript abstract & references.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -602,7 +648,7 @@
       "tab": "suite",
       "name": "Suggested Peer Reviewers (COI Check)",
       "desc": "Finds active domain experts & automatically screens for co-author conflict-of-interest.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -610,7 +656,7 @@
       "tab": "suite",
       "name": "Missing Recent Papers Finder",
       "desc": "Discovers high-impact recent papers missing from your manuscript's bibliography.",
-      "price": 199,
+      "price": 9,
       "requires": [
         "pdf_extract"
       ]
@@ -620,7 +666,7 @@
       "tab": "suite",
       "name": "Author ORCID Publication Lookup",
       "desc": "Imports verified ORCID publication histories, DOIs & co-author lists in 1 click.",
-      "price": 149,
+      "price": 49,
       "requires": []
     },
     {
@@ -628,7 +674,7 @@
       "tab": "suite",
       "name": "Cover Letter & Highlights Generator",
       "desc": "Generates tailored journal cover letters & ≤85-char highlights grounded in your paper.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -636,7 +682,7 @@
       "tab": "suite",
       "name": "Draft v1 vs v2 Reference Diff Tool",
       "desc": "Compares two manuscript drafts side-by-side showing Added, Removed & Modified references.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -644,7 +690,7 @@
       "tab": "suite",
       "name": "Point-by-Point Reviewer Rebuttal Builder (.docx & .pdf)",
       "desc": "Organizes raw Reviewer 1/2/3 queries into formatted Word & PDF rebuttal tables.",
-      "price": 399,
+      "price": 9,
       "requires": []
     },
     {
@@ -652,7 +698,7 @@
       "tab": "suite",
       "name": "Offline Self-Plagiarism & Text Overlap Checker",
       "desc": "Detects verbatim self-overlap against your earlier manuscripts & thesis chapters before submission.",
-      "price": 199,
+      "price": 99,
       "requires": [
         "suite_audit9"
       ]
@@ -662,7 +708,7 @@
       "tab": "suite",
       "name": "Authentic Online Reference Generator (DOI-Verified .bib)",
       "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (with From Year & max 5 refs), live-verifies working DOIs & downloads clean .bib across Suite, Thesis & LatexPilot.",
-      "price": 249,
+      "price": 149,
       "requires": []
     },
     {
@@ -678,7 +724,7 @@
       "tab": "lab",
       "name": "2. 1-Click Hidden Metadata Scrubber (_anonymous)",
       "desc": "Strips hidden Author, Creator, Comments & XMP identity fields into a clean _anonymous copy.",
-      "price": 149,
+      "price": 9,
       "requires": []
     },
     {
@@ -686,7 +732,7 @@
       "tab": "lab",
       "name": "3. Auto Nomenclature & Symbols Builder (.docx)",
       "desc": "Scans Greek symbols & abbreviations with definitions and exports a clean Word (.docx) table.",
-      "price": 149,
+      "price": 9,
       "requires": []
     },
     {
@@ -694,7 +740,7 @@
       "tab": "lab",
       "name": "4. Statistical & Numerical Sanity Checker",
       "desc": "Flags p = 0.000, impossible >100% metrics, missing ± SD/CI or N, & Abstract-vs-Body mismatches.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -702,7 +748,7 @@
       "tab": "lab",
       "name": "5. 22 Major Publisher Compliance Presets",
       "desc": "1-click policy check against 22 major publishers (IEEE, Elsevier, Springer, Nature, ACM, MDPI, Wiley, T&F, SAGE, OUP, CUP, PLOS, Frontiers, BMJ, JAMA, CVPR, NeurIPS, APA, Emerald…).",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -710,7 +756,7 @@
       "tab": "lab",
       "name": "6. PDF Table Extractor (PDF → Excel)",
       "desc": "Extracts structured multi-page tables from any research PDF directly into styled Excel (.xlsx).",
-      "price": 249,
+      "price": 29,
       "requires": []
     },
     {
@@ -718,7 +764,7 @@
       "tab": "lab",
       "name": "7. PDF Figure & Chart Extractor (300 DPI)",
       "desc": "Extracts raster, vector & plotted charts from any PDF cleanly at 300 DPI with captions.",
-      "price": 249,
+      "price": 29,
       "requires": []
     },
     {
@@ -726,7 +772,7 @@
       "tab": "lab",
       "name": "8. Common Foundational Papers Finder",
       "desc": "Finds shared core references cited across 2–15 related PDFs/.docx/.bib files + Excel export.",
-      "price": 199,
+      "price": 9,
       "requires": [
         "pdf_extract"
       ]
@@ -736,7 +782,7 @@
       "tab": "lab",
       "name": "9. 100% Offline Paper Quick-Brief",
       "desc": "Instant offline brief detecting Datasets, Metrics, Code URLs & Top 5 Key Sentences.",
-      "price": 149,
+      "price": 29,
       "requires": []
     },
     {
@@ -744,7 +790,7 @@
       "tab": "lab",
       "name": "10. Citation Velocity & Landmark Ranker",
       "desc": "Ranks references by Citations/Year to highlight Hot/Rising papers vs Landmark classics.",
-      "price": 199,
+      "price": 9,
       "requires": [
         "pdf_extract"
       ]
@@ -754,7 +800,7 @@
       "tab": "lab",
       "name": "11. PhD Thesis Multi-Chapter Master Auditor",
       "desc": "Unifies all thesis chapters into one deduplicated master .bib/.ris/.docx & Acronym Excel.",
-      "price": 899,
+      "price": 49,
       "requires": [
         "pdf_extract"
       ]
@@ -764,7 +810,7 @@
       "tab": "lab",
       "name": "12. EndNote (.enw) & CSL-JSON Exporter",
       "desc": "Exports verified references in EndNote (.enw) and CSL-JSON (.json) for Zotero/Pandoc/Quarto.",
-      "price": 149,
+      "price": 8,
       "requires": [
         "pdf_extract"
       ]
@@ -774,7 +820,7 @@
       "tab": "lab",
       "name": "13. Deadlines Tracker & Interactive Quick-Tour",
       "desc": "Track journal & conference submission deadlines with color-coded countdown alerts.",
-      "price": 99,
+      "price": 8,
       "requires": []
     },
     {
@@ -782,7 +828,7 @@
       "tab": "lab",
       "name": "14. Track-Changes Revised Manuscript Diff (Word & PDF)",
       "desc": "Produces yellow-highlighted Draft v1 vs Revised v2 copies in Word (.docx) & PDF.",
-      "price": 299,
+      "price": 49,
       "requires": []
     },
     {
@@ -790,7 +836,7 @@
       "tab": "lab",
       "name": "15. AI Writing & Rebuttal Co-Pilot (BYOK)",
       "desc": "Connect free Gemini, OpenAI, Local Ollama or Offline mode for rebuttals, cover letters & paraphrasing.",
-      "price": 249,
+      "price": 150,
       "requires": []
     },
     {
@@ -798,7 +844,7 @@
       "tab": "lab",
       "name": "16. Manuscript → LaTeX Template Converter (.zip)",
       "desc": "Converts any PDF/Word into a compilable Overleaf/LatexPilot .zip with main.tex, .bib, \\cite{} & figures.",
-      "price": 349,
+      "price": 160,
       "requires": [
         "lab_fig_ext",
         "lab_table_ext"
@@ -809,7 +855,7 @@
       "tab": "lab",
       "name": "17. Interactive Citation Network & Theme Graph",
       "desc": "Generates a 100% offline HTML5 force-directed citation cluster & Research Gap graph.",
-      "price": 199,
+      "price": 9,
       "requires": [
         "pdf_extract"
       ]
@@ -819,7 +865,7 @@
       "tab": "lab",
       "name": "18. Journal Quality, Quartile, DOAJ & APC Checker",
       "desc": "Auto-reads your manuscript & cited journals for live OpenAlex + DOAJ Q1–Q4, h-index & APC checks.",
-      "price": 199,
+      "price": 9,
       "requires": []
     },
     {
@@ -827,7 +873,7 @@
       "tab": "lab",
       "name": "19. Co-Author CRediT Taxonomy & Declarations",
       "desc": "14-role ANSI/NISO CRediT matrix + COI, Funding & Ethics declarations exported to Word & PDF.",
-      "price": 149,
+      "price": 9,
       "requires": []
     },
     {
@@ -835,7 +881,7 @@
       "tab": "lab",
       "name": "20. Check My Thesis as per Compliance (66-Point PDF Audit)",
       "desc": "Audits entire thesis across 66 checks (structure, online ref verification, 300 DPI figs, tables, overcited/uncited claims) with exact Page & Line # PDF report.",
-      "price": 399,
+      "price": 49,
       "requires": []
     },
     {
@@ -843,7 +889,7 @@
       "tab": "lab",
       "name": "21. Authentic Online Reference Generator (DOI-Verified .bib)",
       "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (From Year & max 5 refs), live-verifies working DOIs & downloads .bib.",
-      "price": 249,
+      "price": 160,
       "requires": []
     },
     {
@@ -851,7 +897,7 @@
       "tab": "latexpilot",
       "name": "3-Pane Offline LaTeX IDE + Ctrl+S Compile + PDF Sync",
       "desc": "Local MiKTeX/Tectonic compile, continuous-scroll PDF & click-in-PDF yellow line sync.",
-      "price": 1999,
+      "price": 99,
       "requires": []
     },
     {
@@ -859,7 +905,7 @@
       "tab": "latexpilot",
       "name": "Journal Switch Pro (Template Switcher + Layout Auditor)",
       "desc": "1-Click Journal Template Switcher with automatic 2-column adaptation & overlap auditor.",
-      "price": 699,
+      "price": 49,
       "requires": [
         "lp_ide"
       ]
@@ -869,7 +915,7 @@
       "tab": "latexpilot",
       "name": "LaTeX Error & Brace Doctor + 1-Click Auto-Repair",
       "desc": "Diagnoses broken braces, missing packages & compile logs with 1-click auto-repair.",
-      "price": 499,
+      "price": 49,
       "requires": [
         "lp_ide"
       ]
@@ -879,7 +925,7 @@
       "tab": "latexpilot",
       "name": "PlagiarismPilot Inside LatexPilot (Similarity & Forensics)",
       "desc": "Run full-manuscript similarity, source split & forensics directly from your compiled LaTeX project.",
-      "price": 399,
+      "price": 99,
       "requires": [
         "lp_ide"
       ]
@@ -889,7 +935,7 @@
       "tab": "latexpilot",
       "name": "AI LaTeX Error Auto-Fixer & AI Academic Writer",
       "desc": "Repairs complex LaTeX compiler errors & drafts equations/paragraphs with AI.",
-      "price": 599,
+      "price": 49,
       "requires": [
         "lp_ide"
       ]
@@ -899,7 +945,7 @@
       "tab": "latexpilot",
       "name": "Excel→Booktabs, latexdiff, LaTeX↔Word & Zip-to-Gmail",
       "desc": "Auto-bold booktabs tables, pure-Python visual diff, Word conversion & Zip emailer.",
-      "price": 400,
+      "price": 49,
       "requires": [
         "lp_ide"
       ]
@@ -909,7 +955,7 @@
       "tab": "latexpilot",
       "name": "Authentic Online Reference Generator (DOI-Verified .bib)",
       "desc": "Understands your short context paragraph, searches OpenAlex & CrossRef online (From Year & max 5 refs), live-verifies working DOIs & appends directly to references.bib.",
-      "price": 249,
+      "price": 9,
       "requires": [
         "lp_ide"
       ]
@@ -919,7 +965,7 @@
       "tab": "plagiarismpilot",
       "name": "Full-Manuscript Similarity Scanner & 3-Pillar Split",
       "desc": "Computes similarity index & originality split across Web, Academic & Preprint sources.",
-      "price": 299,
+      "price": 199,
       "requires": []
     },
     {
@@ -927,7 +973,7 @@
       "tab": "plagiarismpilot",
       "name": "Document Forensics (Hidden Text, Homoglyphs & Self-Dup)",
       "desc": "Flags white-on-white text, micro-fonts, homoglyphs, self-duplication & uncited claims.",
-      "price": 199,
+      "price": 49,
       "requires": [
         "plag_scan"
       ]
@@ -937,11 +983,35 @@
       "tab": "plagiarismpilot",
       "name": "Official Plagiarism & Reference Certificates (PDF/Word/HTML)",
       "desc": "Exports SHA-256 stamped integrity reports in PDF, editable Word (.docx) & HTML.",
-      "price": 99,
+      "price": 9,
       "requires": [
         "plag_scan",
         "plag_forensics"
       ]
+    },
+    {
+      "id": "rs_related_work",
+      "tab": "research_studio",
+      "name": "Multi-Paper Related Work Comparison Table (LaTeX/Word/Excel)",
+      "desc": "Uploads 2–20 PDFs/DOCX and synthesizes a publication-ready Related Work comparison matrix with \\cite{} keys.",
+      "price": 99,
+      "requires": []
+    },
+    {
+      "id": "rs_viva_qa",
+      "tab": "research_studio",
+      "name": "PhD Viva-Voce & Thesis Defense Q&A Generator (25 Questions)",
+      "desc": "Scans your thesis/paper and generates 25 tough examiner questions with grounded defense answers + Word export.",
+      "price": 99,
+      "requires": []
+    },
+    {
+      "id": "pr_auto_review",
+      "tab": "peer_review",
+      "name": "Auto Peer Review a Paper (Full Major/Minor Report + PDF/Word)",
+      "desc": "Upload any manuscript sent for peer review to generate a complete Editorial Manager report with Scorecard, Major/Minor Revisions & Confidential Editor Note.",
+      "price": 149,
+      "requires": []
     }
   ]
 }

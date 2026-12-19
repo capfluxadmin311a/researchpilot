@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 23:30",
+  "updated_at": "2026-12-19 20:19",
   "plans": [
     {
       "name": "1 Month Pro+",
@@ -433,10 +433,10 @@
     "pdf_exports": 10,
     "pdf_claim_check": 99,
     "pdf_style_conv": 99,
-    "bib_verify": 349,
-    "bib_tex_check": 10,
-    "bib_preflight": 10,
-    "bib_merge": 10,
+    "bib_verify": 1,
+    "bib_tex_check": 0,
+    "bib_preflight": 0,
+    "bib_merge": 0,
     "batch_folder": 599,
     "batch_excel": 99,
     "suite_audit9": 399,
@@ -578,7 +578,7 @@
       "tab": "bibtex",
       "name": "Online .bib Verification & *_fresh.bib Auto-Repair",
       "desc": "Verifies every .bib entry online and outputs repaired *_fresh.bib preserving citation keys.",
-      "price": 349,
+      "price": 1,
       "requires": []
     },
     {
@@ -586,7 +586,7 @@
       "tab": "bibtex",
       "name": "Live LaTeX .tex \\cite{} Cross-Check & Orphan Finder",
       "desc": "Detects broken [?] citation keys and unused .bib entries across your LaTeX source.",
-      "price": 10,
+      "price": 0,
       "requires": [
         "bib_verify"
       ]
@@ -596,7 +596,7 @@
       "tab": "bibtex",
       "name": "LaTeX Pre-Flight & Citation Check",
       "desc": "Full pre-submission LaTeX .tex + .bib package pre-flight check for broken citations, missing keys & syntax.",
-      "price": 10,
+      "price": 0,
       "requires": [
         "bib_verify"
       ]
@@ -606,7 +606,7 @@
       "tab": "bibtex",
       "name": "Multi-.bib Merger, Deduplicator & Clean Export",
       "desc": "Merges multiple chapter .bib files and strips duplicate entries cleanly.",
-      "price": 10,
+      "price": 0,
       "requires": []
     },
     {
